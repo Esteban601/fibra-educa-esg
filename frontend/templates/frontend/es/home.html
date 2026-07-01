@@ -1,0 +1,251 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{# =========================================================================
+   HOME inmersivo — landing de entrada. Movimiento Nivel 2 (ver home.js):
+   intro firma con escape, Lenis solo aquí, parallax de profundidad.
+   Cifras de impacto al cierre 2025 (sin dato bursátil; voz de marca en primera persona).
+   ========================================================================= #}
+
+{% block otherstyles %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== MOMENTO FIRMA #1 — INTRO (con escape; off móvil/reduced) ===================== -->
+<div class="home-intro" id="home-intro" role="presentation">
+    <div class="home-intro__brand">Fibra<span>Educa</span></div>
+    <p class="home-intro__sub">Ambiental · Social · Gobernanza</p>
+    <button type="button" class="home-intro__skip" aria-label="Saltar intro y entrar al sitio">
+        Entrar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </button>
+</div>
+
+<!-- ===================== 1 — HERO de entrada (parallax de profundidad) ===================== -->
+<section class="home-hero">
+    <div class="home-hero__bg" aria-hidden="true">
+        <img src="{% static 'images/ias2025/educa-paneles-solares-aerea.jpg' %}" alt="">
+    </div>
+    <div class="home-hero__overlay" aria-hidden="true"></div>
+    <!-- Plano MEDIO: formas de marca translúcidas (profundidad sin competir con el texto). -->
+    <div class="home-hero__shapes" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <circle cx="980" cy="170" r="155" fill="none" stroke="rgba(127,199,147,0.34)" stroke-width="1.5"/>
+            <circle cx="1066" cy="104" r="58" fill="rgba(127,199,147,0.06)"/>
+            <circle cx="168" cy="650" r="230" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M110 150 Q 420 50 720 150" fill="none" stroke="rgba(127,199,147,0.18)" stroke-width="1.5"/>
+        </svg>
+    </div>
+    <div class="home-hero__grain" aria-hidden="true"></div>
+
+    <div class="home-hero__content">
+        <p class="home-hero__eyebrow">La primera y única Fibra educativa de México</p>
+        <h1 class="home-hero__title">
+            <span class="mls-reveal-line"><span>Creamos valor hoy,</span></span>
+            <span class="mls-reveal-line"><span>sin comprometer el mañana.</span></span>
+        </h1>
+        <p class="home-hero__lead">
+            Transformamos infraestructura educativa en valor sostenible
+            y en oportunidades reales para miles de estudiantes.
+        </p>
+        <div class="home-hero__ctas">
+            <a class="mls-cta mls-cta--white" data-magnetic href="#pilares"><span>Explorar nuestro modelo ASG</span></a>
+            <a class="mls-cta mls-cta--outline" data-magnetic href="{% url 'comunidad' %}"><span>Conoce la Fundación</span></a>
+        </div>
+    </div>
+
+    <div class="home-scroll-hint" aria-hidden="true">
+        Desliza
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+</section>
+
+<!-- ===================== 2 — AFIRMACIÓN / PROPÓSITO ===================== -->
+<section class="mls-section ms-section ms-section--white">
+    <div class="home-claim">
+        <p class="ms-eyebrow mls-reveal">Nuestra tesis</p>
+        <p class="home-claim__text mls-reveal">
+            <span class="home-claim__line">Somos la <strong>primera y única Fibra</strong> en México enfocada en inmuebles</span>
+            <span class="home-claim__line">preponderantemente educativos: un modelo que convierte la renta de</span>
+            <span class="home-claim__line">infraestructura en <strong>impacto ambiental, social y de gobernanza</strong> medible.</span>
+        </p>
+    </div>
+</section>
+
+<!-- ===================== 3 — CIFRAS ANCLA (counters en cascada) ===================== -->
+<section class="mls-section ms-section ms-section--cream home-stats">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">El año en cifras</p>
+            <h2 class="ms-head__title">Lo más relevante de 2025</h2>
+        </div>
+        <div class="mls-stats-grid">
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="78" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Propiedades</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="21" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Estados con presencia</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="874" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Becas activas</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="33.86" data-decimals="2">0</span><span class="mls-stat__suffix">%</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Energía renovable</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="10" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Inmuebles certificados EDGE</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 4 — LOS 3 PILARES ASG (corazón del HOME) ===================== -->
+<section class="mls-section ms-section ms-section--white" id="pilares">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Nuestro modelo ASG</p>
+            <h2 class="ms-head__title">Tres pilares, un solo propósito</h2>
+        </div>
+        <div class="home-pillars">
+            <a class="home-pillar home-pillar--amb mls-reveal" data-tilt href="{% url 'medio-ambiente' %}">
+                <img class="home-pillar__icon" src="{% static 'images/sostenibilidad/icono_energia.png' %}" alt="">
+                <p class="home-pillar__eyebrow">Ambiental</p>
+                <h3 class="home-pillar__name">Medio Ambiente</h3>
+                <div class="home-pillar__fig">
+                    <div class="home-pillar__ring">
+                        <svg class="home-ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="home-ring__track" cx="60" cy="60" r="52"></circle>
+                            <circle class="home-ring__bar" cx="60" cy="60" r="52"></circle>
+                        </svg>
+                        <span class="home-pillar__num" data-target="33.86" data-decimals="2" data-suffix="%">0%</span>
+                    </div>
+                    <p class="home-pillar__cap">energía renovable · 10 inmuebles EDGE</p>
+                </div>
+                <div class="home-pillar__links">
+                    <span class="home-pillar__link">Explorar
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <a class="home-pillar home-pillar--social mls-reveal" data-tilt href="{% url 'responsabilidad-social' %}">
+                <img class="home-pillar__icon" src="{% static 'images/sostenibilidad/icono_becas.png' %}" alt="">
+                <p class="home-pillar__eyebrow">Social</p>
+                <h3 class="home-pillar__name">Personas y comunidad</h3>
+                <div class="home-pillar__fig">
+                    <div class="home-pillar__ring">
+                        <svg class="home-ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="home-ring__track" cx="60" cy="60" r="52"></circle>
+                            <circle class="home-ring__bar" cx="60" cy="60" r="52"></circle>
+                        </svg>
+                        <span class="home-pillar__num" data-target="57" data-decimals="0" data-suffix="%">0%</span>
+                    </div>
+                    <p class="home-pillar__cap">mujeres en la plantilla · 874 becas activas</p>
+                </div>
+                <div class="home-pillar__links">
+                    <span class="home-pillar__link">Responsabilidad Social
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <a class="home-pillar home-pillar--gob mls-reveal" data-tilt href="{% url 'gobernanza' %}">
+                <img class="home-pillar__icon" src="{% static 'images/sostenibilidad/icono_independencia.png' %}" alt="">
+                <p class="home-pillar__eyebrow">Gobernanza</p>
+                <h3 class="home-pillar__name">Gobierno Corporativo</h3>
+                <div class="home-pillar__fig">
+                    <div class="home-pillar__ring">
+                        <svg class="home-ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="home-ring__track" cx="60" cy="60" r="52"></circle>
+                            <circle class="home-ring__bar" cx="60" cy="60" r="52"></circle>
+                        </svg>
+                        <span class="home-pillar__num" data-target="86" data-decimals="0" data-suffix="%">0%</span>
+                    </div>
+                    <p class="home-pillar__cap">miembros independientes en el Comité Técnico</p>
+                </div>
+                <div class="home-pillar__links">
+                    <span class="home-pillar__link">Explorar
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </div>
+            </a>
+        </div>
+        <p class="home-stats__footnote" style="text-align:center;">El pilar social también se desarrolla en <a href="{% url 'comunidad' %}" style="color:var(--mls-red-primary);font-weight:600;">Vinculación con la Comunidad</a>.</p>
+    </div>
+</section>
+
+<!-- ===================== 5 — ACCESOS A LAS 6 SECCIONES ===================== -->
+<section class="mls-section ms-section ms-section--cream">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Explora el sitio</p>
+            <h2 class="ms-head__title">Seis secciones</h2>
+        </div>
+        <div class="home-access-grid ms-stagger">
+            {% url 'modelo-sostenible' as u_ms %}{% url 'medio-ambiente' as u_ma %}{% url 'responsabilidad-social' as u_rs %}{% url 'gobernanza' as u_gob %}{% url 'comunidad' as u_com %}{% url 'descargables' as u_desc %}
+            <a class="home-access mls-reveal" href="{{ u_ms }}">
+                <div class="home-access__img"><img src="{% static 'images/ias2025/educa-unidep-fachada.jpg' %}" alt=""></div>
+                <div class="home-access__overlay"></div>
+                <div class="home-access__body"><span class="home-access__num">01</span><h3 class="home-access__title">Modelo Sostenible <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3></div>
+            </a>
+            <a class="home-access mls-reveal" href="{{ u_ma }}">
+                <div class="home-access__img"><img src="{% static 'images/ias2025/educa-paneles-solares-azotea.jpg' %}" alt=""></div>
+                <div class="home-access__overlay"></div>
+                <div class="home-access__body"><span class="home-access__num">02</span><h3 class="home-access__title">Medio Ambiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3></div>
+            </a>
+            <a class="home-access mls-reveal" href="{{ u_rs }}">
+                <div class="home-access__img"><img src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt=""></div>
+                <div class="home-access__overlay"></div>
+                <div class="home-access__body"><span class="home-access__num">03</span><h3 class="home-access__title">Responsabilidad Social <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3></div>
+            </a>
+            <a class="home-access mls-reveal" href="{{ u_gob }}">
+                <div class="home-access__img"><img src="{% static 'images/ias2025/educa-inmueble-capilla-paneles.jpg' %}" alt=""></div>
+                <div class="home-access__overlay"></div>
+                <div class="home-access__body"><span class="home-access__num">04</span><h3 class="home-access__title">Gobernanza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3></div>
+            </a>
+            <a class="home-access mls-reveal" href="{{ u_com }}">
+                <div class="home-access__img"><img src="{% static 'images/ias2025/educa-edificio-rojo-campus.jpg' %}" alt=""></div>
+                <div class="home-access__overlay"></div>
+                <div class="home-access__body"><span class="home-access__num">05</span><h3 class="home-access__title">Comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3></div>
+            </a>
+            <a class="home-access mls-reveal" href="{{ u_desc }}">
+                <div class="home-access__img"><img src="{% static 'images/ias2025/educa-quicklearning-paneles.jpg' %}" alt=""></div>
+                <div class="home-access__overlay"></div>
+                <div class="home-access__body"><span class="home-access__num">06</span><h3 class="home-access__title">Descargables <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 6 — CIERRE / CTA ===================== -->
+<section class="mls-section ms-section ms-section--navy">
+    <div class="home-cta mls-reveal">
+        <h2 class="home-cta__title">Transparencia, verificada</h2>
+        <p class="home-cta__lead">Consulta el Informe Anual de Sostenibilidad 2025 completo, con aseguramiento limitado de un tercero independiente.</p>
+        <div class="home-cta__btns">
+            <a class="mls-cta mls-cta--white" data-magnetic
+               href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/InformesAnuales/Informe-Anual-de-Sustentabilidad-2025-.pdf"
+               target="_blank" rel="noopener">Descargar Informe 2025</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block otherscripts %}
+<!-- Lenis (smooth scroll) — reactivado SOLO en el HOME, gobernado por home.js con las 4 barandillas -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

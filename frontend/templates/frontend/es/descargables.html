@@ -1,0 +1,184 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{# =========================================================================
+   PÁGINA 6 — CONTENIDO DESCARGABLE. IDENTIDAD: "La biblioteca", sobria y clara.
+   Enlaces REALES verificados (HTTP 200) al repositorio oficial (Investor Cloud).
+   Cards con imagen (inmueble/paneles) + hover. Cero fotos de personas. Sin scrubbing.
+   El Aseguramiento Limitado (Mancera/EY) va como NOTA: es anexo del Informe Anual, no PDF aparte.
+   ========================================================================= #}
+
+{% block otherstyles %}
+<link rel="stylesheet" href="{% static 'css/descargables.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== 1 — HERO (sobrio, 3 planos coherentes) ===================== -->
+<section class="mls-hero ms-hero-bg has-image" data-depth-hero style="min-height: clamp(420px, 56vh, 560px);">
+    <div class="mls-hero__image">
+        <img src="{% static 'images/ias2025/educa-unidep-fachada.jpg' %}" alt="Inmueble del portafolio de Fibra Educa">
+    </div>
+    <div class="mls-hero__overlay" aria-hidden="true"></div>
+    <div class="mls-hero__shapes" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <circle cx="985" cy="175" r="158" fill="none" stroke="rgba(127,199,147,0.34)" stroke-width="1.5"/>
+            <circle cx="1072" cy="108" r="56" fill="rgba(127,199,147,0.06)"/>
+            <circle cx="162" cy="655" r="235" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M105 155 Q 430 55 730 150" fill="none" stroke="rgba(127,199,147,0.18)" stroke-width="1.5"/>
+        </svg>
+    </div>
+    <div class="mls-hero__grain" aria-hidden="true"></div>
+    <div class="mls-hero__content">
+        <span class="mls-hero__eyebrow"><span class="mls-hero__eyebrow-text">Centro de descargas</span></span>
+        <h1 class="mls-hero__title">
+            <span class="mls-reveal-line"><span>Transparencia a tu alcance</span></span>
+        </h1>
+        <p class="mls-hero__lead">
+            Acceso a nuestros informes anuales de sostenibilidad, el marco de financiamiento sostenible
+            y las opiniones de terceros independientes.
+        </p>
+    </div>
+</section>
+
+<!-- ===================== 2 — INFORMES ANUALES DE SOSTENIBILIDAD (enlaces reales) ===================== -->
+<section class="mls-section ms-section ms-section--white" id="informes">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Informes anuales</p>
+            <h2 class="ms-head__title">Informes de Sostenibilidad</h2>
+        </div>
+
+        <div class="dl-grid ms-stagger">
+            <article class="dl-card dl-card--featured mls-reveal">
+                <div class="dl-card__cover">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__chip">Actual</span>
+                    <span class="dl-card__year">2025</span>
+                    <span class="dl-card__cover-label">Informe de Sostenibilidad</span>
+                </div>
+                <div class="dl-card__body">
+                    <span class="dl-card__type">PDF · Informe</span>
+                    <h3 class="dl-card__title">Informe Anual de Sostenibilidad 2025</h3>
+                    <p class="dl-card__meta">Con aseguramiento limitado de un tercero independiente.</p>
+                </div>
+                <div class="dl-card__action">
+                    <a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/InformesAnuales/Informe-Anual-de-Sustentabilidad-2025-.pdf" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF
+                    </a>
+                </div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__year">2024</span>
+                    <span class="dl-card__cover-label">Informe de Sostenibilidad</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Informe</span><h3 class="dl-card__title">Informe Anual de Sostenibilidad 2024</h3></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/InformesAnuales/Informe-Anual-de-Sustentabilidad-2024_.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__year">2023</span>
+                    <span class="dl-card__cover-label">Informe de Sostenibilidad</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Informe</span><h3 class="dl-card__title">Informe Anual de Sostenibilidad 2023</h3></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/InformesAnuales/Informe-Anual-de-Sustentabilidad-2023.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__year">2022</span>
+                    <span class="dl-card__cover-label">Informe de Sostenibilidad</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Informe</span><h3 class="dl-card__title">Informe Anual de Sostenibilidad 2022</h3></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/InformesAnuales/Informe-Anual-de-Sustentabilidad-2022.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__year">2021</span>
+                    <span class="dl-card__cover-label">Informe de Sostenibilidad</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Informe</span><h3 class="dl-card__title">Informe Anual de Sostenibilidad 2021</h3></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/InformesAnuales/Informe-Anual-de-Sustentabilidad-2021.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__year">2020</span>
+                    <span class="dl-card__cover-label">Primer Informe</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Informe</span><h3 class="dl-card__title">Primer Informe de Sostenibilidad 2020</h3></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/InformesAnuales/Informe-Anual-de-Sustentabilidad-2020.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+        </div>
+        <p class="dl-note">Serie completa 2020–2025. Los documentos se abren en una pestaña nueva desde el repositorio oficial de Fibra Educa.</p>
+    </div>
+</section>
+
+<!-- ===================== 3 — MARCO DE FINANCIAMIENTO Y SEGUNDAS OPINIONES (enlaces reales) ===================== -->
+<section class="mls-section ms-section ms-section--cream" id="marco">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Finanzas sostenibles</p>
+            <h2 class="ms-head__title">Marco de financiamiento y opiniones</h2>
+            <p class="ms-head__lead">Documentos técnicos que respaldan nuestros bonos vinculados a la sostenibilidad, alineados a los principios de ICMA y LMA.</p>
+        </div>
+
+        <div class="dl-grid ms-stagger">
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover dl-card__cover--fin">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-paneles-solares-aerea.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__chip">Marco</span>
+                    <span class="dl-card__year">2026</span>
+                    <span class="dl-card__cover-label">Referencia ICMA · LMA</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Marco de referencia</span><h3 class="dl-card__title">Marco de Financiamiento Vinculado a la Sostenibilidad</h3><p class="dl-card__meta">Versión vigente 2026. Define los KPIs y SPTs de los bonos.</p></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/Financiamiento/Marco-Financiamiento-Vinculado-Sostenibilidad-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover dl-card__cover--fin">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-paneles-solares-aerea.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__chip">Marco</span>
+                    <span class="dl-card__year">2023</span>
+                    <span class="dl-card__cover-label">Referencia ICMA · LMA</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Marco de referencia</span><h3 class="dl-card__title">Marco de Financiamiento Vinculado a la Sostenibilidad</h3><p class="dl-card__meta">Versión original 2023.</p></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/Financiamiento/Marco-Financiamiento-Vinculado-Sostenibilidad-2023.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover dl-card__cover--fin">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-paneles-solares-aerea.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__chip">Opinión</span>
+                    <span class="dl-card__year">2026</span>
+                    <span class="dl-card__cover-label">Tercero independiente</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Verificación externa</span><h3 class="dl-card__title">Segunda Opinión</h3><p class="dl-card__meta">Opinión de un tercero independiente sobre el Marco 2026.</p></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/Financiamiento/Segunda-Opinion-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+
+            <article class="dl-card mls-reveal">
+                <div class="dl-card__cover dl-card__cover--fin">
+                    <img class="dl-card__img" src="{% static 'images/ias2025/educa-paneles-solares-aerea.jpg' %}" alt="" loading="lazy">
+                    <span class="dl-card__chip">Opinión</span>
+                    <span class="dl-card__year">2023</span>
+                    <span class="dl-card__cover-label">Tercero independiente</span>
+                </div>
+                <div class="dl-card__body"><span class="dl-card__type">PDF · Verificación externa</span><h3 class="dl-card__title">Segunda Opinión</h3><p class="dl-card__meta">Opinión de un tercero independiente sobre el Marco 2023.</p></div>
+                <div class="dl-card__action"><a class="dl-btn" href="https://investorcloud.s3.amazonaws.com/FibraEDUCA/Sostenibilidad/Financiamiento/Segunda-Opinion-2023.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar PDF</a></div>
+            </article>
+        </div>
+        <p class="dl-note">El informe de <strong>Aseguramiento Limitado de los KPIs</strong> (Mancera, S.C. — EY) se publica como anexo dentro del Informe Anual de Sostenibilidad, no como documento independiente.</p>
+    </div>
+</section>
+
+{% endblock %}

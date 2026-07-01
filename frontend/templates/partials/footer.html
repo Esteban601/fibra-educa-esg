@@ -1,0 +1,125 @@
+{% load static %}
+<style>
+    /* =========================================================================
+       Footer Fibra Educa — funcional, sobrio, CSS propio. El footer-denuncia
+       premium de Montepío se porta después; este cubre contacto + legales.
+       ========================================================================= */
+    .edu-footer {
+        background: var(--mls-red-deep, #1D3164);
+        color: rgba(255, 255, 255, 0.86);
+        font-family: var(--mls-font-body, sans-serif);
+    }
+    .edu-footer__inner {
+        max-width: 1280px;
+        margin-inline: auto;
+        padding: 64px 40px 32px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1.2fr;
+        gap: 48px;
+    }
+    .edu-footer__logo { height: 40px; width: auto; margin-bottom: 18px; }
+    .edu-footer__copy { font-size: 0.9375rem; line-height: 1.65; max-width: 36ch; color: rgba(255,255,255,0.72); }
+    .edu-footer__title {
+        font-family: var(--mls-font-body, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mls-gold, #59A971);
+        margin: 0 0 16px;
+    }
+    .edu-footer__list { list-style: none; margin: 0; padding: 0; }
+    .edu-footer__list li { margin-bottom: 10px; }
+    .edu-footer__list a, .edu-footer__contact a {
+        color: rgba(255, 255, 255, 0.82);
+        text-decoration: none;
+        font-size: 0.9375rem;
+        transition: color 180ms ease;
+    }
+    .edu-footer__list a:hover, .edu-footer__contact a:hover { color: #fff; }
+    .edu-footer__contact { list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; line-height: 1.6; }
+    .edu-footer__contact li { margin-bottom: 12px; color: rgba(255,255,255,0.72); }
+
+    .edu-footer__social { display: flex; gap: 12px; margin-top: 20px; }
+    .edu-footer__social a {
+        width: 38px; height: 38px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 50%;
+        color: rgba(255, 255, 255, 0.82);
+        transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+    }
+    .edu-footer__social a:hover { border-color: var(--mls-gold, #59A971); color: #fff; background: rgba(89, 169, 113, 0.18); }
+    .edu-footer__social svg { width: 18px; height: 18px; }
+
+    .edu-footer__bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        max-width: 1280px;
+        margin-inline: auto;
+        padding: 22px 40px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.8125rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+    .edu-footer__legal-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+    .edu-footer__legal-links a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    .edu-footer__legal-links a:hover { color: #fff; }
+
+    @media (max-width: 900px) {
+        .edu-footer__inner { grid-template-columns: 1fr; gap: 36px; padding: 48px 24px 28px; }
+        .edu-footer__bottom { padding: 22px 24px; }
+    }
+</style>
+
+<footer class="edu-footer" role="contentinfo">
+    <div class="edu-footer__inner">
+        <div>
+            <img class="edu-footer__logo" src="{% static 'images/logo-educa-blanco.png' %}" alt="Fibra Educa">
+            <p class="edu-footer__copy">
+                La primera y única Fibra en México enfocada en infraestructura educativa (BMV: EDUCA).
+            </p>
+            <div class="edu-footer__social" aria-label="Redes sociales">
+                <a href="https://www.linkedin.com/company/fibra-educa/" target="_blank" rel="noopener" aria-label="LinkedIn de Fibra Educa">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.27-.02-2.9-1.77-2.9s-2.04 1.38-2.04 2.8V21H9z"/></svg>
+                </a>
+                <a href="https://x.com/FibraEduca" target="_blank" rel="noopener" aria-label="X (Twitter) de Fibra Educa">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25h6.83l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="edu-footer__title">Secciones</h3>
+            <ul class="edu-footer__list">
+                <li><a href="{% url 'index' %}">Inicio</a></li>
+                <li><a href="{% url 'modelo-sostenible' %}">Modelo Sostenible</a></li>
+                <li><a href="{% url 'medio-ambiente' %}">Medio Ambiente</a></li>
+                <li><a href="{% url 'responsabilidad-social' %}">Responsabilidad Social</a></li>
+                <li><a href="{% url 'comunidad' %}">Comunidad</a></li>
+                <li><a href="{% url 'gobernanza' %}">Gobernanza</a></li>
+                <li><a href="{% url 'descargables' %}">Descargables</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="edu-footer__title">Contacto</h3>
+            <ul class="edu-footer__contact">
+                <li><a href="mailto:contacto.ir@fibraeduca.com">contacto.ir@fibraeduca.com</a></li>
+                <li><a href="https://www.fibraeduca.com" target="_blank" rel="noopener">www.fibraeduca.com</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="edu-footer__bottom">
+        <p style="margin:0;">© {% now 'Y' %} Fibra Educa. Todos los derechos reservados.</p>
+        <nav class="edu-footer__legal-links" aria-label="Enlaces legales">
+            <a href="#">Aviso de Privacidad</a>
+            <a href="#">Código de Conducta</a>
+            <a href="#">Línea de Denuncia</a>
+        </nav>
+    </div>
+</footer>

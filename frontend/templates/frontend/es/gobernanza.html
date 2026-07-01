@@ -1,0 +1,350 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{# =========================================================================
+   PÁGINA 5 — GOBERNANZA (Gobierno Corporativo). Fuente: IAS 2025 pp.11-12, 81-93.
+   IDENTIDAD: "La estructura" — diagrama de gobierno como pieza firma. Cero invención.
+   Cifras verificadas contra el PDF.
+   ========================================================================= #}
+
+{% block otherstyles %}
+<link rel="stylesheet" href="{% static 'css/gobernanza.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== 1 — HERO ===================== -->
+<section class="mls-hero ms-hero-bg has-image" data-depth-hero>
+    <div class="mls-hero__image">
+        <img src="{% static 'images/ias2025/educa-unidep-fachada.jpg' %}" alt="Inmueble institucional del portafolio de Fibra Educa">
+    </div>
+    <div class="mls-hero__overlay" aria-hidden="true"></div>
+    <!-- Plano MEDIO de profundidad: formas de marca translúcidas (parallax ~0.15 vía page-depth.js). -->
+    <div class="mls-hero__shapes" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <circle cx="985" cy="175" r="158" fill="none" stroke="rgba(127,199,147,0.34)" stroke-width="1.5"/>
+            <circle cx="1072" cy="108" r="56" fill="rgba(127,199,147,0.06)"/>
+            <circle cx="162" cy="655" r="235" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M105 155 Q 430 55 730 150" fill="none" stroke="rgba(127,199,147,0.18)" stroke-width="1.5"/>
+        </svg>
+    </div>
+    <div class="mls-hero__grain" aria-hidden="true"></div>
+    <div class="mls-hero__content">
+        <span class="mls-hero__eyebrow"><span class="mls-hero__eyebrow-text">Gobierno Corporativo</span></span>
+        <h1 class="mls-hero__title">
+            <span class="mls-reveal-line"><span>Gobierno sólido,</span></span>
+            <span class="mls-reveal-line"><span>decisiones transparentes</span></span>
+        </h1>
+        <p class="mls-hero__lead">
+            Una estructura de gobierno robusta, con mayoría de miembros independientes y supervisión
+            directa de la estrategia de sostenibilidad, al servicio de nuestros Tenedores.
+        </p>
+        <div class="mls-hero__divider"></div>
+        <div class="mls-hero__ctas">
+            <a class="mls-cta mls-cta--white" data-magnetic href="#estructura"><span>Estructura de gobierno</span></a>
+        </div>
+    </div>
+    <div class="mls-hero__scroll-hint" aria-hidden="true">
+        <span class="mls-hero__scroll-label">Desliza</span>
+        <svg class="mls-hero__scroll-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+</section>
+
+<!-- ===================== 2 — ESTRUCTURA DE GOBIERNO (pieza firma) ===================== -->
+<section class="mls-section ms-section ms-section--white" id="estructura">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Estructura del fideicomiso</p>
+            <h2 class="ms-head__title">Quién decide y quién supervisa</h2>
+        </div>
+
+        <div class="gv-org mls-reveal">
+            <!-- Overlay SVG: los conectores se trazan al scrollear (org-lines.js los construye
+                 desde las posiciones reales de los nodos). Sin JS / móvil / reduced-motion:
+                 quedan los conectores CSS estáticos (progressive enhancement). -->
+            <svg class="gv-lines" aria-hidden="true"></svg>
+            <div class="gv-node gv-node--apex">
+                <p class="gv-node__role">Máximo órgano</p>
+                <p class="gv-node__name">Asamblea de Tenedores</p>
+                <p class="gv-node__meta">Integrada por los Tenedores de CBFIs (FIBRA EDUCA)</p>
+            </div>
+            <div class="gv-link" aria-hidden="true"></div>
+            <div class="gv-node gv-node--gov">
+                <p class="gv-node__role">Órgano de gobierno</p>
+                <p class="gv-node__name">Comité Técnico</p>
+                <p class="gv-node__meta">7 miembros · 86% independientes · 5 sesiones en 2025</p>
+            </div>
+            <div class="gv-link" aria-hidden="true"></div>
+
+            <p class="gv-branch-label">Comités de apoyo</p>
+            <div class="gv-committees">
+                <div class="gv-committee"><p class="gv-committee__name">Auditoría</p></div>
+                <div class="gv-committee"><p class="gv-committee__name">Prácticas y Sostenibilidad</p></div>
+                <div class="gv-committee"><p class="gv-committee__name">Compensaciones</p></div>
+                <div class="gv-committee"><p class="gv-committee__name">Nominaciones</p></div>
+            </div>
+
+            <div class="gv-ops">
+                <div class="gv-op">
+                    <p class="gv-op__role">Administrador</p>
+                    <p class="gv-op__name">Fibra Educa Management, S.C.</p>
+                    <p class="gv-op__meta">Administración internalizada y exclusiva de los activos (sin comisiones externas).</p>
+                </div>
+                <div class="gv-op">
+                    <p class="gv-op__role">Fiduciario</p>
+                    <p class="gv-op__name">Banco Invex, S.A.</p>
+                    <p class="gv-op__meta">Fideicomiso F/3277 · INVEX Grupo Financiero.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 3 — COMPOSICIÓN DEL COMITÉ TÉCNICO ===================== -->
+<section class="mls-section ms-section ms-section--cream" id="comite">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="0.06" style="--size:34vw;--top:-8%;--left:78%;--c:rgba(89,169,113,0.09)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Composición del Comité Técnico</p>
+            <h2 class="ms-head__title">Independiente, diverso y experimentado</h2>
+        </div>
+
+        <div class="gv-comp mls-reveal">
+            <div class="gv-comp__viz">
+                <div class="gv-dim">
+                    <div class="gv-dim__head">
+                        <span class="gv-dim__pct gv-dim__pct--green"><span class="gv-count" data-count-to="86">86</span>%</span>
+                        <span class="gv-dim__label">independientes — 6 de 7 miembros</span>
+                    </div>
+                    <div class="gv-seats ms-stagger">
+                        {% for i in "123456" %}<span class="gv-seat gv-seat--ind mls-reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg></span>{% endfor %}
+                        <span class="gv-seat gv-seat--noind mls-reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg></span>
+                    </div>
+                </div>
+                <div class="gv-dim">
+                    <div class="gv-dim__head">
+                        <span class="gv-dim__pct"><span class="gv-count" data-count-to="43">43</span>%</span>
+                        <span class="gv-dim__label">mujeres — 3 mujeres y 4 hombres</span>
+                    </div>
+                    <div class="gv-seats ms-stagger">
+                        {% for i in "123" %}<span class="gv-seat gv-seat--woman mls-reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg></span>{% endfor %}
+                        {% for i in "1234" %}<span class="gv-seat gv-seat--man mls-reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg></span>{% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="gv-comp__aside">
+                <div class="gv-comp__stat"><span class="gv-comp__stat-num"><span class="gv-count" data-count-to="7">7</span></span><span class="gv-comp__stat-lbl">miembros, designados o ratificados cada año por la Asamblea</span></div>
+                <div class="gv-comp__stat"><span class="gv-comp__stat-num"><span class="gv-count" data-count-to="5">5</span></span><span class="gv-comp__stat-lbl">sesiones celebradas en 2025</span></div>
+                <div class="gv-comp__stat"><span class="gv-comp__stat-num">360°</span><span class="gv-comp__stat-lbl">evaluación del desempeño del Comité, con apoyo de un tercero independiente</span></div>
+                <p class="gv-comp__note">Los miembros independientes representan, en todo momento, al menos el 50% más uno del Comité, conforme a la Ley del Mercado de Valores y al Código de Principios y Mejores Prácticas.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 4 — ÉTICA, CUMPLIMIENTO Y CIBERSEGURIDAD ===================== -->
+<section class="mls-section ms-section ms-section--white" id="etica">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="-0.05" style="--size:30vw;--top:58%;--left:-9%;--c:rgba(35,53,107,0.06)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Ética, cumplimiento y ciberseguridad</p>
+            <h2 class="ms-head__title">Cultura de integridad, en práctica</h2>
+        </div>
+
+        <!-- ANCLA: cifras duras (antes enterradas en la prosa) como protagonistas. Count-up.
+             Cero invención: 83%/9.5, 100%, 0 y 0 ya estaban en el texto original. -->
+        <div class="gv-anchor ms-stagger">
+            <div class="gv-anchor__stat mls-reveal">
+                <span class="gv-anchor__num"><span class="gv-count" data-count-to="83">83</span>%</span>
+                <span class="gv-anchor__lbl">Participación en la capacitación de ética · calificación 9.5/10</span>
+            </div>
+            <div class="gv-anchor__stat mls-reveal">
+                <span class="gv-anchor__num"><span class="gv-count" data-count-to="100">100</span>%</span>
+                <span class="gv-anchor__lbl">Colaboradores que firman el Código de Conducta</span>
+            </div>
+            <div class="gv-anchor__stat mls-reveal">
+                <span class="gv-anchor__num"><span class="gv-count" data-count-to="0">0</span></span>
+                <span class="gv-anchor__lbl">Conflictos de interés detectados en 2025</span>
+            </div>
+            <div class="gv-anchor__stat mls-reveal">
+                <span class="gv-anchor__num"><span class="gv-count" data-count-to="0">0</span></span>
+                <span class="gv-anchor__lbl">Reclamaciones de privacidad o pérdidas de datos en 2025</span>
+            </div>
+        </div>
+
+        <!-- SOPORTE: los cuatro frentes, texto podado a lo esencial (las cifras ya viven arriba). -->
+        <div class="gv-pillars mls-reveal">
+            <article class="gv-pillar">
+                <h3 class="gv-pillar__title">Código de Conducta</h3>
+                <p class="gv-pillar__text">Guía los valores y conductas de colaboradores, órganos de gobierno, proveedores e inquilinos, con capacitación evaluada por segundo año consecutivo.</p>
+            </article>
+            <article class="gv-pillar">
+                <h3 class="gv-pillar__title">Conflictos de interés</h3>
+                <p class="gv-pillar__text">El Comité de Prácticas y Sostenibilidad los gestiona y evalúa la independencia de miembros y proveedores, con aprobación del Comité Técnico.</p>
+            </article>
+            <article class="gv-pillar">
+                <h3 class="gv-pillar__title">Prevención de Lavado de Dinero</h3>
+                <p class="gv-pillar__text">Capacitación en PLD (octubre 2025) a personal ejecutivo y operativo, con las áreas de Finanzas, Auditoría y Jurídico.</p>
+            </article>
+            <article class="gv-pillar">
+                <h3 class="gv-pillar__title">Ciberseguridad y datos</h3>
+                <p class="gv-pillar__text">Políticas desde 2024, cumplimiento de la LFPDPPP y derechos ARCO, con protección avanzada de correo, bajo un Oficial de Datos.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 5 — LÍNEA DE DENUNCIA ===================== -->
+<section class="mls-section ms-section ms-section--navy" id="denuncia">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="0.05" style="--size:42vw;--top:6%;--left:72%;--c:rgba(127,199,147,0.10)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <div class="gv-denuncia">
+            <div class="gv-denuncia__intro mls-reveal">
+                <p class="ms-eyebrow">Canal formal</p>
+                <h2 class="gv-denuncia__title">Línea de Denuncia</h2>
+                <p class="gv-denuncia__lead">
+                    Canal confidencial disponible en nuestra página web, abierto a todos los grupos de interés
+                    para reportar posibles violaciones al Código de Conducta —actos ilícitos, corrupción, soborno o fraude—.
+                </p>
+                <ol class="gv-flow">
+                    <li>La denuncia se recibe de forma confidencial, sin tolerancia a represalias de buena fe.</li>
+                    <li>Se canaliza al Comité de Auditoría, que informa al Comité Técnico.</li>
+                    <li>El Comité Técnico determina si resuelve el Administrador o un tercero independiente.</li>
+                </ol>
+                <p class="gv-denuncia__note">
+                    Distinta de la plataforma “Cuéntame” (salud emocional de colaboradores, en Responsabilidad Social):
+                    esta es el canal formal de reporte de conductas.
+                </p>
+            </div>
+            <div class="gv-denuncia__card mls-reveal">
+                <div class="gv-denuncia__big">0</div>
+                <p class="gv-denuncia__big-lbl">denuncias reportadas en 2025, sin asuntos pendientes de ejercicios anteriores.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block otherscripts %}
+<script>
+/* Count-up de cifras firma/ancla (86 · 43 · 7 · 5 · 83 · 100 · 0 · 0) — aterrizan EXACTO.
+   Cero invención. Móvil/reduced-motion: valor final directo, sin animar. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia;
+  var reduce = mq && mq('(prefers-reduced-motion: reduce)').matches;
+  var narrow = mq && mq('(max-width: 820px)').matches;
+  var canHover = mq && mq('(hover: hover)').matches;
+  var lite = reduce || narrow || !canHover;
+  var els = Array.prototype.slice.call(document.querySelectorAll('.gv-count'));
+  if (!els.length) return;
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function fmt(v) { return Math.round(v).toLocaleString('es-MX'); }
+  if (lite || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.textContent = fmt(parseFloat(el.dataset.countTo) || 0); });
+    return;
+  }
+  function run(el) {
+    var target = parseFloat(el.dataset.countTo); if (isNaN(target)) return;
+    var t0 = null, dur = 1100;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      el.textContent = fmt(target * ease(p));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(target); // valor REAL exacto
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (ents, obs) {
+    ents.forEach(function (e) { if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.4 });
+  els.forEach(function (el) { el.textContent = '0'; io.observe(el); });
+})();
+</script>
+
+<script>
+/* Organigrama: los conectores se TRAZAN ligados al scroll (stroke-dashoffset), en orden
+   jerárquico (fideicomiso → Comité → cada comité), reversible. Sin scroll-jacking (rAF+passive).
+   Progressive enhancement: SOLO desktop !reduced; móvil/reduced/sin-JS conservan los conectores
+   CSS estáticos. Los paths se construyen desde las posiciones REALES de los nodos (px). */
+(function () {
+  'use strict';
+  var org = document.querySelector('.gv-org');
+  if (!org) return;
+  var svg = org.querySelector('.gv-lines');
+  if (!svg) return;
+  var mq = window.matchMedia;
+  var reduce = mq && mq('(prefers-reduced-motion: reduce)').matches;
+  var narrow = mq && mq('(max-width: 820px)').matches;
+  var canHover = mq && mq('(hover: hover)').matches;
+  if (reduce || narrow || !canHover) return; // conectores CSS estáticos (fallback)
+
+  var apex = org.querySelector('.gv-node--apex');
+  var gov = org.querySelector('.gv-node--gov');
+  var label = org.querySelector('.gv-branch-label');
+  var coms = Array.prototype.slice.call(org.querySelectorAll('.gv-committee'));
+  if (!apex || !gov || !label || !coms.length) return;
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function rel(el) {
+    var o = org.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { cx: r.left - o.left + r.width / 2, top: r.top - o.top, bottom: r.bottom - o.top };
+  }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  var paths = [], totalLen = 0;
+  function build() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    paths = []; totalLen = 0;
+    var A = rel(apex), G = rel(gov), L = rel(label), C = coms.map(rel);
+    var busY = C[0].top - 16;
+    var defs = [
+      'M ' + A.cx + ' ' + A.bottom + ' L ' + A.cx + ' ' + G.top,             // apex → Comité
+      'M ' + G.cx + ' ' + G.bottom + ' L ' + G.cx + ' ' + L.top,             // Comité → rótulo
+      'M ' + G.cx + ' ' + L.bottom + ' L ' + G.cx + ' ' + busY,              // rótulo → bus
+      'M ' + C[0].cx + ' ' + busY + ' L ' + C[C.length - 1].cx + ' ' + busY  // bus horizontal
+    ];
+    C.forEach(function (c) { defs.push('M ' + c.cx + ' ' + busY + ' L ' + c.cx + ' ' + c.top); }); // bajadas
+    var acc = 0;
+    defs.forEach(function (d) {
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d); p.setAttribute('class', 'gv-line');
+      svg.appendChild(p);
+      var len = p.getTotalLength() || 0;
+      p.style.strokeDasharray = len + ' ' + (len + 1);
+      p.style.strokeDashoffset = len; // oculto
+      paths.push({ el: p, len: len, startLen: acc });
+      acc += len;
+    });
+    totalLen = acc;
+  }
+  function setP(prog) {
+    var drawn = prog * totalLen;
+    for (var i = 0; i < paths.length; i++) {
+      var pp = paths[i];
+      var vis = drawn - pp.startLen; vis = vis < 0 ? 0 : (vis > pp.len ? pp.len : vis);
+      pp.el.style.strokeDashoffset = (pp.len - vis);
+    }
+  }
+  function progress() {
+    var r = org.getBoundingClientRect(), vh = window.innerHeight || 1;
+    var p = ((vh * 0.78) - r.top) / (vh * 0.55);
+    return p < 0 ? 0 : (p > 1 ? 1 : p);
+  }
+  var ticking = false;
+  function update() { if (totalLen) setP(ease(progress())); ticking = false; }
+  function onScroll() { if (!ticking) { requestAnimationFrame(update); ticking = true; } }
+
+  build();
+  if (totalLen > 0) {
+    org.classList.add('gv-lines-on'); // solo ahora ocultamos los conectores CSS
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { build(); update(); }, { passive: true });
+    window.addEventListener('load', function () { build(); update(); });
+  }
+})();
+</script>
+{% endblock %}

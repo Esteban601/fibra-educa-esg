@@ -1,0 +1,611 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{# =========================================================================
+   PÁGINA 2 — MEDIO AMBIENTE. Fuente: IAS 2025 pp.30-53. Cero invención.
+   Curada para web: lo esencial; el detalle fino se remite al PDF.
+   ========================================================================= #}
+
+{% block otherstyles %}
+<link rel="stylesheet" href="{% static 'css/medio-ambiente.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== SECCIÓN 1 — HERO ===================== -->
+<section class="mls-hero ms-hero-bg has-image">
+    <div class="mls-hero__image">
+        <img src="{% static 'images/ias2025/educa-paneles-solares-aerea.jpg' %}" alt="Pérgolas solares en un inmueble de Fibra Educa">
+    </div>
+    <div class="mls-hero__overlay" aria-hidden="true"></div>
+    <!-- Plano MEDIO de profundidad: formas de marca translúcidas (parallax ~0.15 en JS). -->
+    <div class="mls-hero__shapes" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <circle cx="985" cy="175" r="158" fill="none" stroke="rgba(127,199,147,0.34)" stroke-width="1.5"/>
+            <circle cx="1072" cy="108" r="56" fill="rgba(127,199,147,0.06)"/>
+            <circle cx="162" cy="655" r="235" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M105 155 Q 430 55 730 150" fill="none" stroke="rgba(127,199,147,0.18)" stroke-width="1.5"/>
+        </svg>
+    </div>
+    <div class="mls-hero__grain" aria-hidden="true"></div>
+
+    <div class="mls-hero__content">
+        <span class="mls-hero__eyebrow"><span class="mls-hero__eyebrow-text">Medio Ambiente</span></span>
+        <h1 class="mls-hero__title">
+            <span class="mls-reveal-line"><span>Transformamos el presente con un uso</span></span>
+            <span class="mls-reveal-line"><span>responsable de los recursos</span></span>
+        </h1>
+        <p class="mls-hero__lead">
+            Mejoramos la infraestructura de nuestros inmuebles priorizando la eficiencia,
+            la energía renovable y la certificación sostenible, junto a nuestros inquilinos.
+        </p>
+        <div class="mls-hero__divider"></div>
+        <div class="mls-hero__ctas">
+            <a class="mls-cta mls-cta--white" data-magnetic href="#energia"><span>Energía y emisiones</span></a>
+            <a class="mls-cta mls-cta--outline" href="#edge"><span>Certificaciones EDGE</span></a>
+        </div>
+    </div>
+
+    <div class="mls-hero__scroll-hint" aria-hidden="true">
+        <span class="mls-hero__scroll-label">Desliza</span>
+        <svg class="mls-hero__scroll-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 2 — ACCIONES DESTACADAS 2025 ===================== -->
+<section class="mls-section ms-section ms-section--white ms-stats">
+    <div class="ms-container">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Acciones destacadas 2025</p>
+            <h2 class="ms-head__title">Avances ambientales del año</h2>
+        </div>
+        <div class="mls-stats-grid">
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="3" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Nuevos inmuebles certificados EDGE Advanced</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="1.08" data-decimals="2">0</span><span class="mls-stat__suffix">GWh</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Energía renovable generada</p>
+                <p class="ms-stat__trace">Equivale a 1,083,245.5 kWh</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="3065" data-format="int">0</span><span class="mls-stat__suffix">kg</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Residuos reciclados (piloto U. Victoria Viaducto)</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="5692.92" data-decimals="2">0</span><span class="mls-stat__suffix">m³</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Agua aprovechada (pluvial + tratamiento)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 3 — CERTIFICACIONES EDGE ===================== -->
+<section class="mls-section ms-section ms-section--cream" id="edge">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Certificaciones</p>
+            <h2 class="ms-head__title">Certificaciones EDGE</h2>
+        </div>
+
+        <div class="mls-kpi-grid mls-reveal">
+            <div class="mls-kpi">
+                <p class="mls-kpi__value">10</p>
+                <p class="mls-kpi__label">Inmuebles certificados</p>
+            </div>
+            <div class="mls-kpi">
+                <p class="mls-kpi__value">114,158<span class="mls-kpi__suffix">m²</span></p>
+                <p class="mls-kpi__label">de ABR certificada</p>
+            </div>
+            <div class="mls-kpi mls-kpi--ring">
+                <div class="ma-ring" data-target="21.20" data-decimals="2" data-suffix="%">
+                    <svg class="ma-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="ma-ring__track" cx="60" cy="60" r="52"></circle>
+                        <circle class="ma-ring__bar" cx="60" cy="60" r="52"></circle>
+                    </svg>
+                    <span class="ma-ring__num">0%</span>
+                </div>
+                <p class="mls-kpi__label">del ABR base 2022 (supera el SPT 2025 de 13%)</p>
+            </div>
+        </div>
+
+        <p class="ma-edge-note">
+            Del total certificado, <strong>93% es EDGE Advanced</strong> y <strong>6% EDGE Certified</strong>.
+            2025 fue un año récord: pasamos de 7 a 10 propiedades certificadas.
+        </p>
+
+        <div class="ma-edge-bars mls-reveal">
+            <div class="ma-edgebar" style="--fill: 100%;"><span class="ma-edgebar__name">IP Mérida</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">38,000 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 46.8%;"><span class="ma-edgebar__name">U. Victoria Viaducto</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">17,788 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 37.5%;"><span class="ma-edgebar__name">UANE Saltillo</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">14,252 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 30.9%;"><span class="ma-edgebar__name">U. Potosina</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">11,761 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 25.2%;"><span class="ma-edgebar__name">UNE Ecatepec</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">9,564 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 17.1%;"><span class="ma-edgebar__name">UNIDEP Hermosillo</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">6,516 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 16.4%;"><span class="ma-edgebar__name">U. José Vasconcelos</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">6,230 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 9.1%;"><span class="ma-edgebar__name">UNIDEP Tijuana</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">3,451 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 8.8%;"><span class="ma-edgebar__name">UNIDEP Torreón</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">3,336 m²</span></div>
+            <div class="ma-edgebar" style="--fill: 8.6%;"><span class="ma-edgebar__name">UNIDEP Culiacán</span><span class="ma-edgebar__track"><span class="ma-edgebar__fill"></span></span><span class="ma-edgebar__val">3,260 m²</span></div>
+        </div>
+
+        <p class="ma-edge-explainer mls-reveal">
+            EDGE exige ≥20% de ahorro en energía y agua frente a un diseño convencional;
+            <strong>EDGE Advanced</strong> eleva el ahorro energético a ≥40%.
+        </p>
+
+        <figure class="ma-figure mls-reveal">
+            <img src="{% static 'images/ias2025/educa-quicklearning-paneles.jpg' %}" alt="Inmueble de Fibra Educa con paneles solares">
+            <figcaption>Inmueble de la cartera con sistema fotovoltaico instalado.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 4 — ENERGÍA Y EMISIONES ===================== -->
+<section class="mls-section ms-section ms-section--white" id="energia">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Energía y emisiones</p>
+            <h2 class="ms-head__title">Hacia una matriz energética más limpia</h2>
+        </div>
+
+        <div class="ma-kpi-row mls-reveal">
+            <div class="ma-kpi"><p class="ma-kpi__value">1,068.32</p><p class="ma-kpi__label">kWp instalados</p></div>
+            <div class="ma-kpi"><p class="ma-kpi__value">1.08 GWh</p><p class="ma-kpi__label">renovables generados · equivale a 1,083,245.5 kWh</p></div>
+            <div class="ma-kpi"><p class="ma-kpi__value">481</p><p class="ma-kpi__label">tonCO₂e evitadas</p></div>
+            <div class="ma-kpi ma-kpi--ring">
+                <div class="ma-ring" data-target="16.31" data-decimals="2" data-suffix="%">
+                    <svg class="ma-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="ma-ring__track" cx="60" cy="60" r="52"></circle>
+                        <circle class="ma-ring__bar" cx="60" cy="60" r="52"></circle>
+                    </svg>
+                    <span class="ma-ring__num">0%</span>
+                </div>
+                <p class="ma-kpi__label">del consumo ya es solar (+292% vs 2024)</p>
+            </div>
+        </div>
+
+        <div class="ma-charts-grid mls-reveal">
+            <div class="ma-chart-card">
+                <h3 class="ma-chart-card__title">Consumo energético consolidado</h3>
+                <p class="ma-chart-card__sub">2020–2025 · millones de kWh</p>
+                <!-- SVG-scrub vía helper (idéntico a Emisiones). Geometría: escala 7.5 · barw 56 · 6 barras. -->
+                <div class="ma-chart-canvas-wrap">
+                    <div class="svg-bars" data-svg-bars data-baseline="316" data-ploth="276" data-scale="7.5" data-barw="56" data-radius="8">
+                        <svg class="svg-bars__svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img"
+                             aria-label="Consumo energético consolidado en millones de kWh: 2020, 1.947; 2021, 1.804; 2022, 3.199; 2023, 4.185; 2024, 4.615; 2025, 6.642.">
+                            <g class="svg-bars__grid" aria-hidden="true">
+                                <line class="svg-bars__gridline" x1="56" y1="95.2"  x2="616" y2="95.2"/>
+                                <line class="svg-bars__gridline" x1="56" y1="168.8" x2="616" y2="168.8"/>
+                                <line class="svg-bars__gridline" x1="56" y1="242.4" x2="616" y2="242.4"/>
+                                <line class="svg-bars__baseline" x1="56" y1="316" x2="616" y2="316"/>
+                            </g>
+                            <g class="svg-bars__ylabel" aria-hidden="true">
+                                <text x="48" y="99.2">6</text>
+                                <text x="48" y="172.8">4</text>
+                                <text x="48" y="246.4">2</text>
+                                <text x="48" y="320">0</text>
+                            </g>
+                            <!-- barras: d = valor real full (el helper las recalcula para el scrub) -->
+                            <path class="svg-bars__bar" data-value="1.947" data-x="74.67"  d="M74.67,316 L74.67,252.35 Q74.67,244.35 82.67,244.35 L122.67,244.35 Q130.67,244.35 130.67,252.35 L130.67,316 Z"/>
+                            <path class="svg-bars__bar" data-value="1.804" data-x="168"    d="M168,316 L168,257.61 Q168,249.61 176,249.61 L216,249.61 Q224,249.61 224,257.61 L224,316 Z"/>
+                            <path class="svg-bars__bar" data-value="3.199" data-x="261.33" d="M261.33,316 L261.33,206.28 Q261.33,198.28 269.33,198.28 L309.33,198.28 Q317.33,198.28 317.33,206.28 L317.33,316 Z"/>
+                            <path class="svg-bars__bar" data-value="4.185" data-x="354.67" d="M354.67,316 L354.67,169.99 Q354.67,161.99 362.67,161.99 L402.67,161.99 Q410.67,161.99 410.67,169.99 L410.67,316 Z"/>
+                            <path class="svg-bars__bar" data-value="4.615" data-x="448"    d="M448,316 L448,154.17 Q448,146.17 456,146.17 L496,146.17 Q504,146.17 504,154.17 L504,316 Z"/>
+                            <path class="svg-bars__bar" data-value="6.642" data-x="541.33" d="M541.33,316 L541.33,79.57 Q541.33,71.57 549.33,71.57 L589.33,71.57 Q597.33,71.57 597.33,79.57 L597.33,316 Z"/>
+                            <g class="svg-bars__vals">
+                                <text class="svg-bars__val" x="102.67" y="234">1.947</text>
+                                <text class="svg-bars__val" x="196"    y="239.6">1.804</text>
+                                <text class="svg-bars__val" x="289.33" y="188.3">3.199</text>
+                                <text class="svg-bars__val" x="382.67" y="152">4.185</text>
+                                <text class="svg-bars__val" x="476"    y="136.7">4.615</text>
+                                <text class="svg-bars__val" x="569.33" y="61.6">6.642</text>
+                            </g>
+                            <g class="svg-bars__xlabel">
+                                <text x="102.67" y="336">2020</text>
+                                <text x="196"    y="336">2021</text>
+                                <text x="289.33" y="336">2022</text>
+                                <text x="382.67" y="336">2023</text>
+                                <text x="476"    y="336">2024</text>
+                                <text x="569.33" y="336">2025</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="ma-chart-card">
+                <h3 class="ma-chart-card__title">Consumo por fuente</h3>
+                <p class="ma-chart-card__sub">2025</p>
+                <div class="ma-chart-canvas-wrap">
+                    <div class="svg-donut" data-svg-donut data-sw="30">
+                        <svg class="svg-donut__svg" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet" role="img"
+                             aria-label="Consumo por fuente 2025: No renovable 83.69%, Renovable solar 16.31%.">
+                            <g class="svg-donut__ring">
+                                <circle class="svg-donut__seg" data-value="83.69" data-color="#23356B" cx="120" cy="120" r="88"/>
+                                <circle class="svg-donut__seg" data-value="16.31" data-color="#59A971" cx="120" cy="120" r="88"/>
+                            </g>
+                        </svg>
+                        <div class="svg-donut__legend">
+                            <span class="svg-donut__leg"><i style="background:#23356B"></i>No renovable <b>83.69%</b></span>
+                            <span class="svg-donut__leg"><i style="background:#59A971"></i>Renovable solar <b>16.31%</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ma-charts-grid mls-reveal">
+            <div class="ma-chart-card">
+                <h3 class="ma-chart-card__title">Emisiones GEI</h3>
+                <p class="ma-chart-card__sub">2022–2025 · miles de tCO₂e</p>
+                <!-- SVG a mano con scroll-scrubbing vía helper svg-bar-scrub.js (auto-init [data-svg-bars]).
+                     Barras hardcodeadas a su valor REAL full (progressive enhancement: sin JS se ven
+                     completas). Geometría en data-*: baseline 316 · plot 276 · escala 2700 · barw 74. -->
+                <div class="ma-chart-canvas-wrap">
+                    <div class="svg-bars" data-svg-bars data-baseline="316" data-ploth="276" data-scale="2700" data-barw="74" data-radius="8">
+                        <svg class="svg-bars__svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img"
+                             aria-label="Emisiones GEI en miles de tCO₂e: 2022, 1,392; 2023, 1,814; 2024, 1,915; 2025, 2,444.">
+                            <g class="svg-bars__grid" aria-hidden="true">
+                                <line class="svg-bars__gridline" x1="56" y1="111.56" x2="616" y2="111.56"/>
+                                <line class="svg-bars__gridline" x1="56" y1="213.78" x2="616" y2="213.78"/>
+                                <line class="svg-bars__baseline" x1="56" y1="316" x2="616" y2="316"/>
+                            </g>
+                            <g class="svg-bars__ylabel" aria-hidden="true">
+                                <text x="48" y="116">2,000</text>
+                                <text x="48" y="218">1,000</text>
+                                <text x="48" y="320">0</text>
+                            </g>
+                            <!-- barras: d = valor real full (el helper las recalcula para el scrub) -->
+                            <path class="svg-bars__bar" data-value="1392" data-x="89"  d="M89,316 L89,181.72 Q89,173.72 97,173.72 L155,173.72 Q163,173.72 163,181.72 L163,316 Z"/>
+                            <path class="svg-bars__bar" data-value="1814" data-x="229" d="M229,316 L229,138.60 Q229,130.60 237,130.60 L295,130.60 Q303,130.60 303,138.60 L303,316 Z"/>
+                            <path class="svg-bars__bar" data-value="1915" data-x="369" d="M369,316 L369,128.28 Q369,120.28 377,120.28 L435,120.28 Q443,120.28 443,128.28 L443,316 Z"/>
+                            <path class="svg-bars__bar" data-value="2444" data-x="509" d="M509,316 L509,74.17 Q509,66.17 517,66.17 L575,66.17 Q583,66.17 583,74.17 L583,316 Z"/>
+                            <g class="svg-bars__vals">
+                                <text class="svg-bars__val" x="126" y="165">1,392</text>
+                                <text class="svg-bars__val" x="266" y="122">1,814</text>
+                                <text class="svg-bars__val" x="406" y="111">1,915</text>
+                                <text class="svg-bars__val" x="546" y="57">2,444</text>
+                            </g>
+                            <g class="svg-bars__xlabel">
+                                <text x="126" y="336">2022</text>
+                                <text x="266" y="336">2023</text>
+                                <text x="406" y="336">2024</text>
+                                <text x="546" y="336">2025</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="ma-chart-card">
+                <h3 class="ma-chart-card__title">Emisiones por alcance</h3>
+                <p class="ma-chart-card__sub">2025</p>
+                <div class="ma-chart-canvas-wrap">
+                    <div class="svg-donut" data-svg-donut data-sw="30">
+                        <svg class="svg-donut__svg" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet" role="img"
+                             aria-label="Emisiones por alcance 2025: Alcance 3 99.11%, Alcance 2 0.89%, Alcance 1 0%.">
+                            <g class="svg-donut__ring">
+                                <circle class="svg-donut__seg" data-value="99.11" data-color="#23356B" cx="120" cy="120" r="88"/>
+                                <circle class="svg-donut__seg" data-value="0.89" data-color="#59A971" cx="120" cy="120" r="88"/>
+                                <circle class="svg-donut__seg" data-value="0" data-color="#EB8705" cx="120" cy="120" r="88"/>
+                            </g>
+                        </svg>
+                        <div class="svg-donut__legend">
+                            <span class="svg-donut__leg"><i style="background:#23356B"></i>Alcance 3 <b>99.11%</b></span>
+                            <span class="svg-donut__leg"><i style="background:#59A971"></i>Alcance 2 <b>0.89%</b></span>
+                            <span class="svg-donut__leg"><i style="background:#EB8705"></i>Alcance 1 <b>0%</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="ma-note-method mls-reveal">
+            <strong>Nota metodológica:</strong> el aumento en el Alcance 3 y la disminución en el Alcance 2
+            responden a una mejora de método —el consumo de espacios subarrendados ahora se contabiliza en
+            Alcance 3—, no a un deterioro: refleja mayor precisión en la medición. Factor SEN 2025: 0.444 tCO₂e/MWh.
+        </p>
+
+        <figure class="ma-figure mls-reveal">
+            <img src="{% static 'images/ias2025/educa-paneles-solares-azotea.jpg' %}" alt="Paneles solares en azotea de un inmueble de Fibra Educa">
+            <figcaption>Sistema fotovoltaico en azotea de un inmueble de la cartera.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 5 — CAMBIO CLIMÁTICO ===================== -->
+<section class="mls-section ms-section ms-section--cream" id="clima">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Cambio climático</p>
+            <h2 class="ms-head__title">Análisis de vulnerabilidad alineado al TCFD</h2>
+            <p class="ms-head__lead">
+                En 2025 completamos nuestro Análisis de Vulnerabilidad al Cambio Climático en línea con el TCFD:
+                exposición a riesgos físicos, niveles de vulnerabilidad y riesgos de transición.
+            </p>
+        </div>
+
+        <div class="mls-reveal">
+            <div class="ma-heatmap" role="table" aria-label="Heatmap de riesgos físicos, escenario SSP3-7.0, calificación 1 a 4">
+                <span class="ma-heatmap__corner" role="columnheader">Riesgo físico (SSP3-7.0)</span>
+                <span class="ma-heatmap__colhead" role="columnheader">Año base</span>
+                <span class="ma-heatmap__colhead" role="columnheader">2030</span>
+                <span class="ma-heatmap__colhead" role="columnheader">2050</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Estrés hídrico</span>
+                <span class="ma-cell" data-level="4" tabindex="0" role="cell" aria-label="Estrés hídrico, año base: 3.7, Muy Alto" title="Estrés hídrico · Año base: 3.7 (Muy Alto)">3.7</span>
+                <span class="ma-cell" data-level="4" tabindex="0" role="cell" aria-label="Estrés hídrico, 2030: 3.8, Muy Alto" title="Estrés hídrico · 2030: 3.8 (Muy Alto)">3.8</span>
+                <span class="ma-cell" data-level="4" tabindex="0" role="cell" aria-label="Estrés hídrico, 2050: 3.8, Muy Alto" title="Estrés hídrico · 2050: 3.8 (Muy Alto)">3.8</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Tormentas convectivas severas</span>
+                <span class="ma-cell" data-level="4" tabindex="0" role="cell" aria-label="Tormentas convectivas severas, año base: 3.5, Muy Alto" title="Tormentas convectivas severas · Año base: 3.5 (Muy Alto)">3.5</span>
+                <span class="ma-cell" data-level="4" tabindex="0" role="cell" aria-label="Tormentas convectivas severas, 2030: 3.5, Muy Alto" title="Tormentas convectivas severas · 2030: 3.5 (Muy Alto)">3.5</span>
+                <span class="ma-cell" data-level="4" tabindex="0" role="cell" aria-label="Tormentas convectivas severas, 2050: 3.5, Muy Alto" title="Tormentas convectivas severas · 2050: 3.5 (Muy Alto)">3.5</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Estrés térmico</span>
+                <span class="ma-cell" data-level="3" tabindex="0" role="cell" aria-label="Estrés térmico, año base: 2.5, Alto" title="Estrés térmico · Año base: 2.5 (Alto)">2.5</span>
+                <span class="ma-cell" data-level="3" tabindex="0" role="cell" aria-label="Estrés térmico, 2030: 3.1, Alto" title="Estrés térmico · 2030: 3.1 (Alto)">3.1</span>
+                <span class="ma-cell" data-level="4" tabindex="0" role="cell" aria-label="Estrés térmico, 2050: 3.9, Muy Alto" title="Estrés térmico · 2050: 3.9 (Muy Alto)">3.9</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Inundaciones fluviales</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Inundaciones fluviales, año base: 2.2, Medio" title="Inundaciones fluviales · Año base: 2.2 (Medio)">2.2</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Inundaciones fluviales, 2030: 2.3, Medio" title="Inundaciones fluviales · 2030: 2.3 (Medio)">2.3</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Inundaciones fluviales, 2050: 2.3, Medio" title="Inundaciones fluviales · 2050: 2.3 (Medio)">2.3</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Ciclones tropicales</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Ciclones tropicales, año base: 2.3, Medio" title="Ciclones tropicales · Año base: 2.3 (Medio)">2.3</span>
+                <span class="ma-cell" data-level="3" tabindex="0" role="cell" aria-label="Ciclones tropicales, 2030: 2.5, Alto" title="Ciclones tropicales · 2030: 2.5 (Alto)">2.5</span>
+                <span class="ma-cell" data-level="3" tabindex="0" role="cell" aria-label="Ciclones tropicales, 2050: 2.5, Alto" title="Ciclones tropicales · 2050: 2.5 (Alto)">2.5</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Precipitaciones extremas</span>
+                <span class="ma-cell" data-level="3" tabindex="0" role="cell" aria-label="Precipitaciones extremas, año base: 2.8, Alto" title="Precipitaciones extremas · Año base: 2.8 (Alto)">2.8</span>
+                <span class="ma-cell" data-level="3" tabindex="0" role="cell" aria-label="Precipitaciones extremas, 2030: 2.9, Alto" title="Precipitaciones extremas · 2030: 2.9 (Alto)">2.9</span>
+                <span class="ma-cell" data-level="3" tabindex="0" role="cell" aria-label="Precipitaciones extremas, 2050: 2.9, Alto" title="Precipitaciones extremas · 2050: 2.9 (Alto)">2.9</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Incendios forestales</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Incendios forestales, año base: 2.1, Medio" title="Incendios forestales · Año base: 2.1 (Medio)">2.1</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Incendios forestales, 2030: 2.1, Medio" title="Incendios forestales · 2030: 2.1 (Medio)">2.1</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Incendios forestales, 2050: 2.1, Medio" title="Incendios forestales · 2050: 2.1 (Medio)">2.1</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Estrés por frío</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Estrés por frío, año base: 1.7, Medio" title="Estrés por frío · Año base: 1.7 (Medio)">1.7</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Estrés por frío, 2030: 1.7, Medio" title="Estrés por frío · 2030: 1.7 (Medio)">1.7</span>
+                <span class="ma-cell" data-level="2" tabindex="0" role="cell" aria-label="Estrés por frío, 2050: 1.7, Medio" title="Estrés por frío · 2050: 1.7 (Medio)">1.7</span>
+
+                <span class="ma-heatmap__rowhead" role="rowheader">Inundaciones costeras</span>
+                <span class="ma-cell" data-level="1" tabindex="0" role="cell" aria-label="Inundaciones costeras, año base: 1.0, Bajo" title="Inundaciones costeras · Año base: 1.0 (Bajo)">1.0</span>
+                <span class="ma-cell" data-level="1" tabindex="0" role="cell" aria-label="Inundaciones costeras, 2030: 1.0, Bajo" title="Inundaciones costeras · 2030: 1.0 (Bajo)">1.0</span>
+                <span class="ma-cell" data-level="1" tabindex="0" role="cell" aria-label="Inundaciones costeras, 2050: 1.0, Bajo" title="Inundaciones costeras · 2050: 1.0 (Bajo)">1.0</span>
+            </div>
+
+            <div class="ma-legend" aria-hidden="true">
+                <span class="ma-legend__item"><span class="ma-legend__swatch" style="background:#59A971"></span>1 · Bajo</span>
+                <span class="ma-legend__item"><span class="ma-legend__swatch" style="background:#9DBE5A"></span>2 · Medio</span>
+                <span class="ma-legend__item"><span class="ma-legend__swatch" style="background:#EB8705"></span>3 · Alto</span>
+                <span class="ma-legend__item"><span class="ma-legend__swatch" style="background:#C75A1E"></span>4 · Muy Alto</span>
+            </div>
+        </div>
+
+        <div class="ma-material mls-reveal">
+            <p style="margin:0;">El <strong>estrés hídrico</strong> es el riesgo que definimos como material bajo IFRS S, conforme a las disposiciones de la CNBV.</p>
+        </div>
+
+        <h3 class="ms-eyebrow mls-reveal" style="margin-top:clamp(2.5rem,5vw,4rem);">Riesgos y oportunidades de transición</h3>
+        <div class="ma-transition-grid">
+            <article class="ma-chip mls-reveal"><span class="ma-chip__tag">Riesgo</span><h4 class="ma-chip__title">Reputacional</h4><p class="ma-chip__text">Expectativas crecientes de inversionistas y grupos de interés sobre el desempeño ASG.</p></article>
+            <article class="ma-chip mls-reveal"><span class="ma-chip__tag">Riesgo</span><h4 class="ma-chip__title">Políticas y regulación</h4><p class="ma-chip__text">Endurecimiento normativo en eficiencia, emisiones y divulgación de sostenibilidad.</p></article>
+            <article class="ma-chip mls-reveal"><span class="ma-chip__tag">Riesgo</span><h4 class="ma-chip__title">Tecnológico</h4><p class="ma-chip__text">Necesidad de adoptar tecnologías más limpias y eficientes en la operación de inmuebles.</p></article>
+            <article class="ma-chip ma-chip--opp mls-reveal"><span class="ma-chip__tag">Oportunidad</span><h4 class="ma-chip__title">Energía y mercado</h4><p class="ma-chip__text">Generación solar propia y posicionamiento como cartera inmobiliaria sostenible.</p></article>
+        </div>
+        <p class="ma-transition-close mls-reveal">
+            A la fecha, ningún riesgo climático tiene impacto material conforme a IFRS S; Fibra Educa mantiene monitoreo continuo.
+        </p>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 6 — AGUA ===================== -->
+<section class="mls-section ms-section ms-section--white" id="agua">
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Agua</p>
+            <h2 class="ms-head__title">Gestión hídrica responsable</h2>
+        </div>
+
+        <div class="ma-waterflow mls-reveal">
+            <div class="ma-flow-step">
+                <span class="ma-flow-step__label">Extraída</span>
+                <p class="ma-flow-step__value">101,032.36 <span class="ma-flow-step__unit">m³</span></p>
+            </div>
+            <div class="ma-flow-arrow" aria-hidden="true">→</div>
+            <div class="ma-flow-step">
+                <span class="ma-flow-step__label">Vertida</span>
+                <p class="ma-flow-step__value">71,383.83 <span class="ma-flow-step__unit">m³</span></p>
+            </div>
+            <div class="ma-flow-arrow" aria-hidden="true">→</div>
+            <div class="ma-flow-step ma-flow-step--net">
+                <span class="ma-flow-step__label">Consumo neto</span>
+                <p class="ma-flow-step__value">29,648 <span class="ma-flow-step__unit">m³</span></p>
+            </div>
+        </div>
+
+        <div class="ma-charts-grid mls-reveal">
+            <div class="ma-chart-card">
+                <h3 class="ma-chart-card__title">Consumo de agua por segmento</h3>
+                <p class="ma-chart-card__sub">2025</p>
+                <div class="ma-chart-canvas-wrap">
+                    <div class="svg-donut" data-svg-donut data-sw="30">
+                        <svg class="svg-donut__svg" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet" role="img"
+                             aria-label="Consumo de agua por segmento 2025: Universidades 83.8%, Centros de aprendizaje 10.6%, Oficinas 5.6%.">
+                            <g class="svg-donut__ring">
+                                <circle class="svg-donut__seg" data-value="83.8" data-color="#23356B" cx="120" cy="120" r="88"/>
+                                <circle class="svg-donut__seg" data-value="10.6" data-color="#59A971" cx="120" cy="120" r="88"/>
+                                <circle class="svg-donut__seg" data-value="5.6" data-color="#EB8705" cx="120" cy="120" r="88"/>
+                            </g>
+                        </svg>
+                        <div class="svg-donut__legend">
+                            <span class="svg-donut__leg"><i style="background:#23356B"></i>Universidades <b>83.8%</b></span>
+                            <span class="svg-donut__leg"><i style="background:#59A971"></i>Centros de aprendizaje <b>10.6%</b></span>
+                            <span class="svg-donut__leg"><i style="background:#EB8705"></i>Oficinas <b>5.6%</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ma-chart-card" style="display:flex;flex-direction:column;justify-content:center;">
+                <p style="font-family:var(--mls-font-body);font-size:var(--mls-text-sm);color:var(--mls-gray-600);margin:0 0 6px;">Además</p>
+                <p style="font-family:var(--mls-font-display);font-weight:700;font-size:clamp(1.5rem,2.4vw,2rem);color:var(--mls-red-primary);margin:0;line-height:1.1;">69 m³ tratada por PTAR</p>
+                <p style="font-family:var(--mls-font-body);font-size:0.9375rem;color:var(--mls-charcoal);margin:10px 0 0;line-height:1.5;">Las plantas de tratamiento reutilizan 70% del agua en sanitarios y 30% en riego.</p>
+            </div>
+        </div>
+
+        <div class="ma-water-context mls-reveal">
+            <strong>89%</strong> de nuestro consumo proviene de zonas con estrés hídrico, lo que hace del agua una prioridad operativa.
+        </div>
+
+        <p class="ma-water-actions mls-reveal">
+            Acciones de eficiencia: captación pluvial, plantas de tratamiento (70% reutilizado en sanitarios, 30% en riego),
+            muebles de bajo consumo y mingitorios secos.
+        </p>
+
+        <div class="ma-residuos mls-reveal">
+            <span class="ma-residuos__icon" aria-hidden="true">♻️</span>
+            <p class="ma-residuos__text">
+                <strong>Residuos:</strong> 3,065 kg reciclados y <strong>2,816.77 kg CO₂e evitados</strong> en el programa piloto de la U. Victoria Viaducto.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block otherscripts %}
+<script>
+/* Elevación "trayectoria": parallax hero 3 planos + orbes + heatmap que se arma + anillos %.
+   Reusa el sistema del HOME. Sobre scroll (rAF+passive), NO jacking. Móvil/reduced: estático.
+   Datos intactos: los anillos aterrizan EXACTO (cero invención). */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = window.matchMedia && window.matchMedia('(max-width: 820px)').matches;
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  var lite = reduce || narrow || !canHover;
+
+  /* ---------- Parallax hero: imagen (~0.3) + formas medias (~0.15). El contenido lo mueve el kit ---------- */
+  if (!reduce) {
+    var hero = document.querySelector('.mls-hero');
+    var img = document.querySelector('.mls-hero__image');
+    var shapes = document.querySelector('.mls-hero__shapes');
+
+    var orbs = [];
+    if (!lite) {
+      var specs = [
+        { sel: '#edge',  size: 34, top: -6, left: 80,  color: 'rgba(89,169,113,0.09)', speed: 0.06 },
+        { sel: '#clima', size: 38, top: 60, left: -10, color: 'rgba(35,53,107,0.07)',  speed: -0.05 },
+        { sel: '#agua',  size: 30, top: 10, left: 84,  color: 'rgba(89,169,113,0.07)', speed: 0.07 }
+      ];
+      specs.forEach(function (s) {
+        var host = document.querySelector(s.sel); if (!host) return;
+        var layer = host.querySelector(':scope > .ma-orb-layer');
+        if (!layer) { layer = document.createElement('div'); layer.className = 'ma-orb-layer'; host.appendChild(layer); }
+        var o = document.createElement('div'); o.className = 'ma-orb';
+        o.style.width = s.size + 'vw'; o.style.height = s.size + 'vw';
+        o.style.top = s.top + '%'; o.style.left = s.left + '%';
+        o.style.background = 'radial-gradient(circle, ' + s.color + ' 0%, transparent 70%)';
+        layer.appendChild(o);
+        orbs.push({ el: o, host: host, speed: s.speed, center: 0 });
+      });
+    }
+    function measure() {
+      var sy = window.scrollY || window.pageYOffset;
+      orbs.forEach(function (ob) { var r = ob.host.getBoundingClientRect(); ob.center = r.top + sy + ob.host.offsetHeight / 2; });
+    }
+    var ticking = false;
+    function update() {
+      var y = window.scrollY || window.pageYOffset, vh = window.innerHeight || 1;
+      if (hero) {
+        var h = hero.offsetHeight || 1;
+        if (y <= h * 1.2) {
+          if (img) img.style.transform = 'translate3d(0,' + (y * 0.3) + 'px,0)';
+          if (shapes && !lite) shapes.style.transform = 'translate3d(0,' + (y * 0.15) + 'px,0)';
+        }
+      }
+      for (var i = 0; i < orbs.length; i++) {
+        var ob = orbs[i];
+        ob.el.style.transform = 'translate3d(0,' + ((ob.center - (y + vh / 2)) * ob.speed) + 'px,0)';
+      }
+      ticking = false;
+    }
+    function onScroll() { if (!ticking) { requestAnimationFrame(update); ticking = true; } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+    window.addEventListener('load', function () { measure(); update(); });
+    measure(); update();
+  }
+
+  /* ---------- Heatmap que SE ARMA: celdas escalonadas por diagonal a su color final ---------- */
+  (function () {
+    var hm = document.querySelector('.ma-heatmap');
+    if (!hm) return;
+    var cells = Array.prototype.slice.call(hm.querySelectorAll('.ma-cell'));
+    if (reduce) { hm.classList.add('is-built'); return; }          // estático a su color
+    cells.forEach(function (c, idx) {                               // delay por diagonal (fila+col); 3 celdas por fila
+      var row = Math.floor(idx / 3), col = idx % 3;
+      c.style.transitionDelay = ((row + col) * 55) + 'ms';
+    });
+    function build() {
+      hm.classList.add('is-built');
+      setTimeout(function () { cells.forEach(function (c) { c.style.transitionDelay = ''; }); }, 1300); // libera el delay → hover snappy
+    }
+    if (!('IntersectionObserver' in window)) { build(); return; }
+    var io = new IntersectionObserver(function (ents, obs) {
+      ents.forEach(function (e) { if (e.isIntersecting) { build(); obs.disconnect(); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    io.observe(hm);
+  })();
+
+  /* ---------- Anillos de % (EDGE 21.20%, solar 16.31%): se dibujan + cuentan al entrar ---------- */
+  (function () {
+    var rings = Array.prototype.slice.call(document.querySelectorAll('.ma-ring'));
+    if (!rings.length) return;
+    var C = 2 * Math.PI * 52;
+    function fmt(v, d) { return v.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    function countUp(el, target, dec, suffix, dur) {
+      var t0 = null;
+      function ease(t) { return 1 - Math.pow(1 - t, 3); }
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        el.textContent = fmt(target * ease(p), dec) + suffix;
+        if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(target, dec) + suffix; // valor REAL exacto
+      }
+      requestAnimationFrame(step);
+    }
+    rings.forEach(function (ring) {
+      var bar = ring.querySelector('.ma-ring__bar'), num = ring.querySelector('.ma-ring__num');
+      if (!bar || !num) return;
+      var target = parseFloat(ring.dataset.target); if (isNaN(target)) return;
+      var dec = ring.dataset.decimals != null ? parseInt(ring.dataset.decimals, 10) : 0;
+      var suffix = ring.dataset.suffix || '';
+      var endOffset = C * (1 - target / 100);
+      bar.style.strokeDasharray = C;
+      if (lite || reduce) { bar.style.transition = 'none'; bar.style.strokeDashoffset = endOffset; num.textContent = fmt(target, dec) + suffix; return; }
+      bar.style.strokeDashoffset = C;
+      var done = false;
+      function start() {
+        if (done) return; done = true;
+        bar.style.transition = 'stroke-dashoffset 1200ms cubic-bezier(0.16,1,0.3,1)';
+        void bar.getBoundingClientRect();
+        bar.style.strokeDashoffset = endOffset;
+        countUp(num, target, dec, suffix, 1200);
+      }
+      if (!('IntersectionObserver' in window)) { start(); return; }
+      var io = new IntersectionObserver(function (ents, obs) {
+        ents.forEach(function (e) { if (e.isIntersecting) { start(); obs.disconnect(); } });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.3 });
+      io.observe(ring);
+    });
+  })();
+})();
+</script>
+{% endblock %}

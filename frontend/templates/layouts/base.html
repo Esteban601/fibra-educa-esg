@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no">
+    <meta name="theme-color" content="#23356B">
+    {% if site_noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}{# versión de prueba: quitar vía SITE_NOINDEX=False #}
+    <link rel="icon" href="{% static 'images/isotipo.svg' %}">
+
+    <!-- Google Fonts: Fraunces (display) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+
+    {% with title_full=title_meta|default:'Fibra Educa — Sostenibilidad ASG' desc=description|default:'La primera y única Fibra en México enfocada en infraestructura educativa.' %}
+    <title>{{ title_full }}</title>
+    <meta name="title" content="{{ title_full }}">
+    <meta name="description" content="{{ desc }}">
+    <meta name="keywords" content="Fibra Educa, EDUCA, BMV, sostenibilidad, ASG, infraestructura educativa, becas, certificaciones EDGE, gobierno corporativo, finanzas sostenibles, México">
+
+    {% static 'images/logo-educa-color.png' as default_og_image %}
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Fibra Educa"/>
+    <meta property="og:title" content="{{ title_full }}"/>
+    <meta property="og:description" content="{{ desc }}"/>
+    <meta property="og:url" content="https://{{ request.get_host }}{{ request.path }}"/>
+    <meta property="og:image" content="https://{{ request.get_host }}{{ default_og_image }}"/>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title_full }}">
+    <meta name="twitter:description" content="{{ desc }}">
+    <meta name="twitter:image" content="https://{{ request.get_host }}{{ default_og_image }}">
+    {% endwith %}
+
+    <!-- Sistema de diseño (tokens + utilities .mls-) y estilos de secciones del home -->
+    <link rel="stylesheet" href="{% static 'css/montepio-design-system.css' %}">
+    <link rel="stylesheet" href="{% static 'css/montepio-home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/asg-base.css' %}">
+    {% block otherstyles %}{% endblock %}
+
+    <style>
+        /* Preloader: logo blanco de EDUCA sobre azul profundo de marca. */
+        @keyframes eduPreloaderIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        @keyframes eduPreloaderBreathe {
+            0%, 100% { opacity: 1; }
+            50%      { opacity: 0.85; }
+        }
+        .edu-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #1D3164;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .edu-preloader.is-leaving {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .edu-preloader__logo {
+            width: min(360px, 60vw);
+            height: auto;
+            max-height: 120px;
+            object-fit: contain;
+            opacity: 0;
+            animation: eduPreloaderIn 400ms cubic-bezier(0.16, 1, 0.3, 1) both,
+                       eduPreloaderBreathe 1.8s cubic-bezier(0.65, 0, 0.35, 1) 500ms infinite;
+        }
+        .edu-preloader.is-leaving .edu-preloader__logo {
+            animation: none;
+            opacity: 0;
+            transform: scale(1.04);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .edu-preloader__logo { animation: none; opacity: 1; }
+            .edu-preloader { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="edu-preloader" aria-hidden="true">
+        <img class="edu-preloader__logo" src="{% static 'images/logo-educa-blanco.png' %}" alt="Fibra Educa">
+    </div>
+    <script>
+        window.addEventListener('load', function () {
+            var p = document.querySelector('.edu-preloader');
+            if (!p) return;
+            p.classList.add('is-leaving');
+            setTimeout(function () { p.style.display = 'none'; }, 360);
+        });
+    </script>
+
+    {% include 'partials/header.html' %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    <!-- Vanilla-tilt: efecto 3D en cards [data-tilt] (~6kb gzip) -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <!-- Motion del home (parallax, counters scroll-driven, reveals). Vanilla, sin jQuery. -->
+    <script src="{% static 'js/montepio-home.js' %}"></script>
+    <!-- Garantía cero-invención: los counters aterrizan EXACTO en su target al asentar el scroll. -->
+    <script src="{% static 'js/counter-snap.js' %}"></script>
+    <!-- Gráficas de barras SVG con scroll-scrubbing (helper reutilizable; auto-init en [data-svg-bars]). -->
+    <script src="{% static 'js/svg-bar-scrub.js' %}"></script>
+    <!-- Donas SVG con scroll-scrubbing (helper reutilizable; auto-init en [data-svg-donut]). -->
+    <script src="{% static 'js/svg-donut-scrub.js' %}"></script>
+    <!-- Profundidad de página: parallax hero 3 planos + orbes (opt-in [data-depth-hero] / .ms-orb). -->
+    <script src="{% static 'js/page-depth.js' %}"></script>
+
+    <!-- Red de seguridad de reveals (BACKSTOP, no protagonista). El observer del kit revela
+         al ENTRAR (con su stagger CSS); este barrido SOLO rescata elementos que quedaron
+         realmente atascados — ya MUY dentro de la vista (top < 65% del viewport) y aún en
+         opacidad 0. No actúa sobre lo que apenas asoma por abajo (eso lo hace el observer),
+         así RESPETA la cascada. Aunque revele varios a la vez, el stagger vive en CSS
+         (transition-delay), no en cuándo se añade .is-revealed → la cascada se conserva. -->
+    <script>
+    (function () {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return; // con reduce, el kit ya deja todo visible
+        function sweep() {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            var els = document.querySelectorAll('.mls-reveal:not(.is-revealed)');
+            for (var i = 0; i < els.length; i++) {
+                var r = els[i].getBoundingClientRect();
+                // backstop: solo si ya está bien dentro de la vista (no al asomar) → no preempta el observer
+                if (r.top < vh * 0.65 && r.bottom > 0) els[i].classList.add('is-revealed');
+            }
+        }
+        var t;
+        window.addEventListener('scroll', function () {
+            clearTimeout(t); t = setTimeout(sweep, 200);
+        }, { passive: true });
+        window.addEventListener('load', function () { setTimeout(sweep, 1800); });
+    })();
+    </script>
+
+    {% block otherscripts %}{% endblock %}
+</body>
+</html>

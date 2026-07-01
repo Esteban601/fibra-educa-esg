@@ -1,0 +1,460 @@
+/* =============================================================================
+   Montepío Luz Saviñón - Sistema de Diseño v1.0
+   Informe Anual de Sostenibilidad 2025
+
+   Tokens y utilities institucionales. Sobrio, contemporáneo, editorial.
+   Prefijo .mls- en todas las utilities para no colisionar con Bootstrap ni con
+   el CSS heredado (carso/demek), que coexisten temporalmente hasta el
+   housekeeping de Fase 8.
+
+   Las fuentes (Fraunces + Inter) se cargan vía <link> en el <head> de
+   layouts/base.html (mejor performance que @import). No importar aquí.
+   ============================================================================= */
+
+:root {
+  /*
+   * DISCIPLINA CROMÁTICA FIBRA EDUCA:
+   * - El AZUL marino (#23356B) manda: estructura, display, fondos oscuros, CTAs.
+   * - El VERDE (#59A971) es el acento semántico de sostenibilidad: deltas
+   *   positivos, separadores, numeración decorativa, hover sutil. Reemplaza al
+   *   dorado patrimonial de Montepío (mismas reglas de sutileza).
+   * - El NARANJA (--edu-orange #EB8705) es PUNTUAL, casi un subrayado: CTAs
+   *   puntuales y highlights de dato. NUNCA en grandes superficies.
+   * - No usar los tres con igual peso: tres colores fuertes = bandera, no premium.
+   *
+   * Los tokens conservan los nombres red- y gold- a propósito: el contrato JS↔CSS
+   * depende de los selectores .mls-, y renombrar tokens en este primer build
+   * multiplicaría el riesgo. Solo cambia el VALOR (rojo→azul, dorado→verde).
+   */
+
+  /* --- Color: marca Fibra Educa (BMV: EDUCA) ------------------------------ */
+  --mls-red-primary: #23356B;    /* Azul marino — primario: estructura, display, CTAs */
+  --mls-red-secondary: #2A4080;  /* Azul un paso más claro — hover de CTAs */
+  --mls-red-deep: #1D3164;       /* Azul profundo — sombras del hero, profundidad */
+  --mls-red-tint: #3A4E8C;       /* Variante clara para hover sobre azul */
+
+  --mls-gold: #59A971;           /* Verde acento ASG SUTIL (ver reglas arriba) */
+  --mls-gold-deep: #47875A;      /* Variante oscura del verde */
+
+  --edu-orange: #EB8705;         /* Naranja PUNTUAL: CTAs puntuales, highlights de dato */
+
+  --mls-black: #21201E;          /* Texto principal, footer (cálido, no #000) */
+  --mls-charcoal: #3D3A36;       /* Texto secundario sobre claro */
+
+  --mls-cream: #F4F6FA;          /* Gris muy claro azulado (EDUCA) para secciones alternadas */
+  --mls-cream-deep: #E9EEF6;     /* Variante un paso más profunda, fría */
+  --mls-bone: #F4F6FA;           /* Neutro frío para variantes específicas */
+  --mls-white: #FFFFFF;          /* Cards, fondos limpios */
+
+  /* --- Color: escala de grises neutros, tintada hacia el negro corporativo */
+  --mls-gray-900: #2A2825;
+  --mls-gray-800: #3D3A36;
+  --mls-gray-700: #56514A;
+  --mls-gray-600: #6E6860;
+  --mls-gray-500: #8A847B;
+  --mls-gray-400: #A8A29A;
+  --mls-gray-300: #C9C4BC;
+  --mls-gray-200: #E3DFD9;
+  --mls-gray-100: #F0EEEA;
+
+  /* --- Tipografía: familias ---------------------------------------------- */
+  --mls-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --mls-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* --- Tipografía: escala modular (Major Third 1.250, anclada xs=12 / base=16 / 6xl=60) */
+  --mls-text-xs: 0.75rem;        /* 12px */
+  --mls-text-sm: 0.875rem;       /* 14px */
+  --mls-text-base: 1rem;         /* 16px */
+  --mls-text-lg: 1.25rem;        /* 20px  = 16 × 1.25 */
+  --mls-text-xl: 1.5625rem;      /* 25px  = 16 × 1.25^2 */
+  --mls-text-2xl: 1.9531rem;     /* 31px  = 16 × 1.25^3 */
+  --mls-text-3xl: 2.4414rem;     /* 39px  = 16 × 1.25^4 */
+  --mls-text-4xl: 3.0518rem;     /* 49px  = 16 × 1.25^5 */
+  --mls-text-5xl: 3.4375rem;     /* 55px  (eased hacia el tope) */
+  --mls-text-6xl: 3.75rem;       /* 60px  (tope display) */
+
+  /* --- Tipografía: pesos -------------------------------------------------- */
+  --mls-weight-regular: 400;
+  --mls-weight-medium: 500;
+  --mls-weight-semibold: 600;
+  --mls-weight-bold: 700;
+
+  /* --- Tipografía: line-heights ------------------------------------------ */
+  --mls-leading-tight: 1.2;
+  --mls-leading-snug: 1.4;
+  --mls-leading-normal: 1.6;
+  --mls-leading-relaxed: 1.75;
+
+  /* --- Espaciado: escala base 4px ---------------------------------------- */
+  --mls-space-1: 0.25rem;        /* 4px */
+  --mls-space-2: 0.5rem;         /* 8px */
+  --mls-space-3: 0.75rem;        /* 12px */
+  --mls-space-4: 1rem;           /* 16px */
+  --mls-space-5: 1.25rem;        /* 20px */
+  --mls-space-6: 1.5rem;         /* 24px */
+  --mls-space-7: 1.75rem;        /* 28px */
+  --mls-space-8: 2rem;           /* 32px */
+  --mls-space-9: 2.25rem;        /* 36px */
+  --mls-space-10: 2.5rem;        /* 40px */
+  --mls-space-12: 3rem;          /* 48px */
+  --mls-space-16: 4rem;          /* 64px */
+  --mls-space-20: 5rem;          /* 80px */
+  --mls-space-24: 6rem;          /* 96px */
+  --mls-space-32: 8rem;          /* 128px */
+
+  /* --- Radios ------------------------------------------------------------- */
+  --mls-radius-sm: 4px;
+  --mls-radius-md: 8px;
+  --mls-radius-lg: 16px;
+  --mls-radius-pill: 999px;
+
+  /* --- Sombras: sutiles, neutrales (derivadas del negro corporativo, sin tinte de color) */
+  --mls-shadow-sm: 0 1px 2px rgba(33, 32, 30, 0.06), 0 1px 3px rgba(33, 32, 30, 0.10);
+  --mls-shadow-md: 0 4px 6px -1px rgba(33, 32, 30, 0.08), 0 2px 4px -2px rgba(33, 32, 30, 0.06);
+  --mls-shadow-lg: 0 12px 24px -6px rgba(33, 32, 30, 0.12), 0 4px 8px -4px rgba(33, 32, 30, 0.08);
+  --mls-shadow-xl: 0 24px 48px -12px rgba(33, 32, 30, 0.18), 0 8px 16px -8px rgba(33, 32, 30, 0.10);
+
+  /* --- Easing: curvas naturales (sin bounce/elastic) --------------------- */
+  --mls-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mls-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* --- Duraciones -------------------------------------------------------- */
+  --mls-duration-fast: 180ms;
+  --mls-duration-base: 240ms;
+  --mls-duration-slow: 400ms;
+
+  /* --- Breakpoints (referencia; CSS no los usa en @media directamente) --- */
+  /* --mls-bp-sm: 640px;  --mls-bp-md: 768px;  --mls-bp-lg: 1024px;  --mls-bp-xl: 1280px; */
+
+  /* --- Z-index ----------------------------------------------------------- */
+  --mls-z-base: 1;
+  --mls-z-header: 1000;
+  --mls-z-modal: 1500;
+  --mls-z-preloader: 2000;
+
+  /* --- Containers -------------------------------------------------------- */
+  --mls-container-max: 1280px;
+  --mls-container-padding: clamp(1rem, 4vw, 2rem);
+}
+
+/* =============================================================================
+   Reset ligero (solo lo esencial; el proyecto ya carga normalize vía bootstrap)
+   ============================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =============================================================================
+   Tipografía base
+   ============================================================================= */
+body {
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-base);
+  line-height: var(--mls-leading-normal);
+  color: var(--mls-black);
+  background: var(--mls-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Jerarquía display: Fraunces, peso bold, tracking apretado en tamaños grandes
+   (la serif contemporánea gana presencia con letter-spacing negativo en display). */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-bold);
+  line-height: var(--mls-leading-tight);
+  color: var(--mls-black);
+  margin: 0 0 var(--mls-space-4);
+}
+
+h1 {
+  font-size: clamp(2.4414rem, 1.6rem + 3.6vw, var(--mls-text-6xl));
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.9531rem, 1.4rem + 2.4vw, var(--mls-text-4xl));
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.5625rem, 1.2rem + 1.4vw, var(--mls-text-2xl));
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: var(--mls-text-xl);
+  letter-spacing: -0.005em;
+}
+
+h5 {
+  font-size: var(--mls-text-lg);
+}
+
+h6 {
+  font-size: var(--mls-text-base);
+  letter-spacing: 0.02em;
+}
+
+/* =============================================================================
+   Utilities .mls-
+   ============================================================================= */
+.mls-container {
+  width: 100%;
+  max-width: var(--mls-container-max);
+  margin-inline: auto;
+  padding-inline: var(--mls-container-padding);
+}
+
+.mls-section {
+  padding-block: clamp(var(--mls-space-12), 8vw, var(--mls-space-24));
+}
+
+.mls-section--dark {
+  background: var(--mls-black);
+  color: var(--mls-bone);
+}
+
+.mls-section--dark h1,
+.mls-section--dark h2,
+.mls-section--dark h3,
+.mls-section--dark h4,
+.mls-section--dark h5,
+.mls-section--dark h6 {
+  color: var(--mls-white);
+}
+
+.mls-section--accent {
+  background: var(--mls-bone);
+}
+
+.mls-eyebrow {
+  display: inline-block;
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-xs);
+  font-weight: var(--mls-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mls-red-primary);
+  margin: 0 0 var(--mls-space-3);
+}
+
+.mls-display {
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-bold);
+  font-size: clamp(var(--mls-text-4xl), 1.5rem + 6vw, var(--mls-text-6xl));
+  line-height: var(--mls-leading-tight);
+  letter-spacing: -0.025em;
+  color: var(--mls-black);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.mls-lead {
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-lg);
+  line-height: var(--mls-leading-relaxed);
+  color: var(--mls-gray-700);
+  max-width: 65ch;
+}
+
+/* --- Botones ------------------------------------------------------------- */
+.mls-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mls-space-2);
+  padding: var(--mls-space-3) var(--mls-space-6);
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-sm);
+  font-weight: var(--mls-weight-semibold);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--mls-radius-pill);
+  cursor: pointer;
+  transition: background-color var(--mls-duration-fast) var(--mls-ease-out),
+              border-color var(--mls-duration-fast) var(--mls-ease-out),
+              color var(--mls-duration-fast) var(--mls-ease-out),
+              transform var(--mls-duration-fast) var(--mls-ease-out);
+}
+
+.mls-cta:hover {
+  transform: translateY(-1px);
+}
+
+.mls-cta:active {
+  transform: scale(0.97);
+}
+
+.mls-cta--primary {
+  background: var(--mls-red-primary);
+  border-color: var(--mls-red-primary);
+  color: var(--mls-white);
+}
+
+.mls-cta--primary:hover {
+  background: var(--mls-red-secondary);
+  border-color: var(--mls-red-secondary);
+  color: var(--mls-white);
+}
+
+.mls-cta--ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--mls-black);
+}
+
+.mls-cta--ghost:hover {
+  background: var(--mls-black);
+  border-color: var(--mls-black);
+  color: var(--mls-white);
+}
+
+.mls-cta--dark {
+  background: var(--mls-black);
+  border-color: var(--mls-black);
+  color: var(--mls-white);
+}
+
+.mls-cta--dark:hover {
+  background: var(--mls-gray-800);
+  border-color: var(--mls-gray-800);
+  color: var(--mls-white);
+}
+
+/* --- Link con subrayado animado (crece desde la izquierda) --------------- */
+.mls-link {
+  position: relative;
+  color: var(--mls-red-primary);
+  text-decoration: none;
+  font-weight: var(--mls-weight-medium);
+}
+
+.mls-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--mls-duration-base) var(--mls-ease-out);
+}
+
+.mls-link:hover::after,
+.mls-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --- Card ---------------------------------------------------------------- */
+.mls-card {
+  background: var(--mls-white);
+  border: 1px solid var(--mls-gray-200);
+  border-radius: var(--mls-radius-md);
+  box-shadow: var(--mls-shadow-sm);
+  transition: box-shadow var(--mls-duration-base) var(--mls-ease-out),
+              transform var(--mls-duration-base) var(--mls-ease-out);
+}
+
+.mls-card:hover {
+  box-shadow: var(--mls-shadow-md);
+  transform: translateY(-2px);
+}
+
+/* --- Divider ------------------------------------------------------------- */
+.mls-divider {
+  border: 0;
+  border-top: 1px solid var(--mls-gray-200);
+  margin-block: var(--mls-space-8);
+}
+
+/* --- KPI (los contadores de cifras los consumirá Fase 3) ----------------- */
+.mls-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mls-space-2);
+}
+
+.mls-kpi__value {
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-bold);
+  font-size: clamp(var(--mls-text-3xl), 1.4rem + 3vw, var(--mls-text-5xl));
+  line-height: var(--mls-leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--mls-red-primary);
+}
+
+.mls-kpi__label {
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-sm);
+  font-weight: var(--mls-weight-medium);
+  color: var(--mls-gray-600);
+  line-height: var(--mls-leading-snug);
+}
+
+.mls-kpi__delta {
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-xs);
+  font-weight: var(--mls-weight-semibold);
+  color: var(--mls-gray-500);
+}
+
+.mls-kpi__delta--up {
+  color: #59A971; /* verde acento EDUCA */
+}
+
+.mls-kpi__delta--down {
+  color: var(--mls-red-deep); /* azul profundo EDUCA (no rojo) */
+}
+
+/* =============================================================================
+   A11y y comportamiento global
+   ============================================================================= */
+*:focus-visible {
+  outline: 2px solid var(--mls-red-primary);
+  outline-offset: 3px;
+  border-radius: var(--mls-radius-sm);
+}
+
+::selection {
+  background: var(--mls-red-primary);
+  color: var(--mls-white);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* compensa el header sticky */
+}
+
+/* Reduced motion: neutraliza animaciones y transiciones para usuarios sensibles */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

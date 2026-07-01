@@ -1,0 +1,408 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{# =========================================================================
+   PÁGINA 1 — MODELO SOSTENIBLE (home ASG). Overview ejecutivo.
+   Todas las cifras trazan al IAS 2025 (cierre 31-dic-2025), salvo la cap. de
+   mercado (31-ene-2026, etiquetada). Cero invención.
+   ========================================================================= #}
+
+{% block otherstyles %}
+<link rel="stylesheet" href="{% static 'css/modelo-sostenible.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== SECCIÓN 1 — HERO ===================== -->
+<section class="mls-hero ms-hero-bg has-image" data-depth-hero>
+    <div class="mls-hero__image">
+        <img src="{% static 'images/ias2025/educa-unidep-fachada.jpg' %}" alt="Inmueble educativo del portafolio de Fibra Educa">
+    </div>
+    <div class="mls-hero__overlay" aria-hidden="true"></div>
+    <!-- Plano MEDIO de profundidad: formas de marca translúcidas (parallax ~0.15 vía page-depth.js). -->
+    <div class="mls-hero__shapes" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <circle cx="985" cy="175" r="158" fill="none" stroke="rgba(127,199,147,0.34)" stroke-width="1.5"/>
+            <circle cx="1072" cy="108" r="56" fill="rgba(127,199,147,0.06)"/>
+            <circle cx="162" cy="655" r="235" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M105 155 Q 430 55 730 150" fill="none" stroke="rgba(127,199,147,0.18)" stroke-width="1.5"/>
+        </svg>
+    </div>
+    <div class="mls-hero__grain" aria-hidden="true"></div>
+
+    <div class="mls-hero__content">
+        <span class="mls-hero__eyebrow">
+            <span class="mls-hero__eyebrow-text">Modelo Sostenible</span>
+        </span>
+        <h1 class="mls-hero__title">
+            <span class="mls-reveal-line"><span>Infraestructura para la educación</span></span>
+            <span class="mls-reveal-line"><span>que transforma a México</span></span>
+        </h1>
+        <p class="mls-hero__lead">
+            La primera y única Fibra en México enfocada en inmuebles preponderantemente
+            educativos. Creamos valor hoy sin comprometer el mañana.
+        </p>
+        <div class="mls-hero__divider"></div>
+        <div class="mls-hero__ctas">
+            <a class="mls-cta mls-cta--white" data-magnetic href="#estrategia"><span>Conocer nuestro modelo</span></a>
+            <a class="mls-cta mls-cta--outline" href="#numeros"><span>Fibra Educa en números</span></a>
+        </div>
+    </div>
+
+    <div class="mls-hero__scroll-hint" aria-hidden="true">
+        <span class="mls-hero__scroll-label">Desliza</span>
+        <svg class="mls-hero__scroll-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 2 — FIBRA EDUCA EN NÚMEROS ===================== -->
+<section class="mls-section ms-section ms-section--white ms-stats" id="numeros">
+    <div class="ms-container">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Fibra Educa en números</p>
+            <h2 class="ms-head__title">Escala, presencia e impacto verificable</h2>
+        </div>
+
+        <div class="mls-stats-grid">
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="78" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Propiedades</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="632655" data-format="int">0</span><span class="mls-stat__suffix">m²</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">ABR total</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="100" data-format="int">0</span><span class="mls-stat__suffix">%</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Ocupación</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="21" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Estados con presencia</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="10" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Inmuebles certificados EDGE</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="874" data-format="int">0</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Becas activas otorgadas</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="86" data-format="int">0</span><span class="mls-stat__suffix">%</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Independientes en Comité Técnico</p>
+            </div>
+            <div class="mls-stat">
+                <div class="mls-stat__number-wrap"><span class="mls-stat__number mls-count" data-target="57" data-format="int">0</span><span class="mls-stat__suffix">%</span></div>
+                <div class="mls-stat__divider"></div>
+                <p class="mls-stat__label">Mujeres en la plantilla</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 3 — ESTRATEGIA / 9 METAS ===================== -->
+<section class="mls-section ms-section ms-section--cream" id="estrategia">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="0.06" style="--size:34vw;--top:-8%;--left:78%;--c:rgba(89,169,113,0.09)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Estrategia sostenible</p>
+            <h2 class="ms-head__title">Nuestras metas al 2030</h2>
+            <p class="ms-head__lead">Nueve compromisos que guían nuestra operación en materia ambiental, social y de gobernanza.</p>
+        </div>
+
+        <div class="ms-metas-grid ms-stagger">
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_energia.png' %}" alt="">
+                <h3 class="ms-meta__title">Energía</h3>
+                <p class="ms-meta__goal">45% del consumo energético de fuentes renovables al 2030.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_becas.png' %}" alt="">
+                <h3 class="ms-meta__title">Programa de becas</h3>
+                <p class="ms-meta__goal">963 becas activas otorgadas al 2030.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_certificaciones.png' %}" alt="">
+                <h3 class="ms-meta__title">Certificaciones sostenibles</h3>
+                <p class="ms-meta__goal">Certificar el 30% del ABR como sostenible al 2030.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_equidad.png' %}" alt="">
+                <h3 class="ms-meta__title">Equidad</h3>
+                <p class="ms-meta__goal">Representación equitativa de género en Comité Técnico y plantilla.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_emisiones.png' %}" alt="">
+                <h3 class="ms-meta__title">Emisiones</h3>
+                <p class="ms-meta__goal">Reducir las emisiones GEI de Alcance 3.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_independencia.png' %}" alt="">
+                <h3 class="ms-meta__title">Independencia</h3>
+                <p class="ms-meta__goal">Mayoría de miembros independientes en el Comité Técnico.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_inquilino.png' %}" alt="">
+                <h3 class="ms-meta__title">Colaboración con inquilinos</h3>
+                <p class="ms-meta__goal">Relación sólida con inquilinos, enfocada en sostenibilidad.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_agua.png' %}" alt="">
+                <h3 class="ms-meta__title">Agua</h3>
+                <p class="ms-meta__goal">Promover la eficiencia hídrica en la operación de los inmuebles.</p>
+            </article>
+            <article class="ms-meta mls-reveal" data-tilt>
+                <img class="ms-meta__icon" src="{% static 'images/sostenibilidad/icono_capacitacion.png' %}" alt="">
+                <h3 class="ms-meta__title">Capacitación</h3>
+                <p class="ms-meta__goal">Capacitación continua a colaboradores para su desarrollo.</p>
+            </article>
+        </div>
+
+        <p class="ms-metas__base">Año base de las metas cuantitativas: 2022.</p>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 4 — BONOS VINCULADOS A LA SOSTENIBILIDAD ===================== -->
+<section class="mls-section ms-section ms-section--white" id="bonos">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="-0.05" style="--size:30vw;--top:55%;--left:-9%;--c:rgba(35,53,107,0.07)"></div></div>
+    <div class="ms-container">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Finanzas sostenibles</p>
+            <h2 class="ms-head__title">Bonos vinculados a la sostenibilidad</h2>
+            <p class="ms-head__lead">
+                En 2023 emitimos tres bonos vinculados a la sostenibilidad (EDUCA 23L, 23-2L, 23UL),
+                alineados a principios de ICMA y LMA. Cada uno está ligado a un KPI con metas (SPT)
+                verificadas por un tercero independiente.
+            </p>
+        </div>
+
+        <div class="ms-bonos">
+            <!-- KPI 1 — Becas -->
+            <article class="ms-bono mls-reveal">
+                <div class="ms-bono__top">
+                    <span class="ms-bono__kpi">KPI 1</span>
+                    <span class="ms-bono__base">Año base 2021</span>
+                </div>
+                <h3 class="ms-bono__title">Becas a población en vulnerabilidad económica</h3>
+                <div class="ms-bono__metrics">
+                    <span class="ms-bono__logro">874</span>
+                    <span class="ms-bono__logro-label">becas · logro 2025</span>
+                    <span class="ms-bono__badge">SPT 2025 ✓ superado</span>
+                </div>
+                <div class="ms-bar" style="--fill: 90.8%;">
+                    <div class="ms-bar__track">
+                        <div class="ms-bar__fill"></div>
+                        <span class="ms-bar__marker" data-met="1" style="--pos: 90.5%;"></span>
+                        <span class="ms-bar__marker" style="--pos: 94.2%;"></span>
+                        <span class="ms-bar__marker ms-bar__marker--goal" style="--pos: 100%;"></span>
+                    </div>
+                </div>
+                <div class="ms-bar__legend">
+                    <span class="ms-spt ms-spt--met"><strong>SPT 2025:</strong> 872 ✓ superado</span>
+                    <span class="ms-spt"><strong>SPT 2027:</strong> 907</span>
+                    <span class="ms-spt ms-spt--goal"><strong>SPT 2030:</strong> 963 (meta)</span>
+                </div>
+            </article>
+
+            <!-- KPI 2 — ABR certificada -->
+            <article class="ms-bono mls-reveal">
+                <div class="ms-bono__top">
+                    <span class="ms-bono__kpi">KPI 2</span>
+                    <span class="ms-bono__base">Año base 2022 · base 538,382 m²</span>
+                </div>
+                <h3 class="ms-bono__title">ABR certificada como sostenible</h3>
+                <div class="ms-bono__metrics">
+                    <span class="ms-bono__logro">21.20%</span>
+                    <span class="ms-bono__logro-label">114,158 m² · logro 2025</span>
+                    <span class="ms-bono__badge">SPT 2025 ✓ superado</span>
+                </div>
+                <div class="ms-bar" style="--fill: 70.7%;">
+                    <div class="ms-bar__track">
+                        <div class="ms-bar__fill"></div>
+                        <span class="ms-bar__marker" data-met="1" style="--pos: 43.3%;"></span>
+                        <span class="ms-bar__marker" style="--pos: 73.6%;"></span>
+                        <span class="ms-bar__marker ms-bar__marker--goal" style="--pos: 100%;"></span>
+                    </div>
+                </div>
+                <div class="ms-bar__legend">
+                    <span class="ms-spt ms-spt--met"><strong>SPT 2025:</strong> 13% ✓ superado</span>
+                    <span class="ms-spt"><strong>SPT 2027:</strong> 22.08%</span>
+                    <span class="ms-spt ms-spt--goal"><strong>SPT 2030:</strong> 30% (meta)</span>
+                </div>
+            </article>
+
+            <!-- KPI 3 — Renovable -->
+            <article class="ms-bono mls-reveal">
+                <div class="ms-bono__top">
+                    <span class="ms-bono__kpi">KPI 3</span>
+                    <span class="ms-bono__base">Año base 2022 · base 3,198,967 kWh</span>
+                </div>
+                <h3 class="ms-bono__title">Consumo energético de fuentes renovables</h3>
+                <div class="ms-bono__metrics">
+                    <span class="ms-bono__logro">33.86%</span>
+                    <span class="ms-bono__logro-label">1.08 GWh · logro 2025</span>
+                    <span class="ms-bono__badge">SPT 2025 ✓ superado</span>
+                </div>
+                <div class="ms-bar" style="--fill: 75.2%;">
+                    <div class="ms-bar__track">
+                        <div class="ms-bar__fill"></div>
+                        <span class="ms-bar__marker" data-met="1" style="--pos: 51.1%;"></span>
+                        <span class="ms-bar__marker" style="--pos: 70.7%;"></span>
+                        <span class="ms-bar__marker ms-bar__marker--goal" style="--pos: 100%;"></span>
+                    </div>
+                </div>
+                <div class="ms-bar__legend">
+                    <span class="ms-spt ms-spt--met"><strong>SPT 2025:</strong> 23% ✓ superado</span>
+                    <span class="ms-spt"><strong>SPT 2027:</strong> 31.8%</span>
+                    <span class="ms-spt ms-spt--goal"><strong>SPT 2030:</strong> 45% (meta)</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 5 — MATERIALIDAD ===================== -->
+<section class="mls-section ms-section ms-section--cream" id="materialidad">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="0.07" style="--size:32vw;--top:62%;--left:80%;--c:rgba(89,169,113,0.08)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Lo que priorizamos</p>
+            <h2 class="ms-head__title">Temas materiales</h2>
+            <p class="ms-head__lead">
+                Los 12 temas que priorizamos gestionar, identificados con un tercero independiente
+                en 2021 (sin cambios en 2025). A la derecha de cada uno, los ODS con los que se vincula.
+            </p>
+        </div>
+
+        <!-- Formato EDITORIAL (índice numerado), fiel al IAS pp.22 — NO cards; se diferencia
+             del grid de íconos de los ODS. Mapeo tema→ODS EXACTO del IAS (badges numerados). -->
+        <ol class="ms-mat-list ms-stagger">
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">01</span><span class="ms-mat-item__name">Gestión ambiental</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="7" title="ODS 7">7</span><span class="ms-ods-badge" data-ods="12" title="ODS 12">12</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">02</span><span class="ms-mat-item__name">Energía y emisiones</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="7" title="ODS 7">7</span><span class="ms-ods-badge" data-ods="12" title="ODS 12">12</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">03</span><span class="ms-mat-item__name">Evaluaciones de riesgos de sostenibilidad</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="7" title="ODS 7">7</span><span class="ms-ods-badge" data-ods="12" title="ODS 12">12</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">04</span><span class="ms-mat-item__name">Estructura de gobierno</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="16" title="ODS 16">16</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">05</span><span class="ms-mat-item__name">Cambio climático</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="7" title="ODS 7">7</span><span class="ms-ods-badge" data-ods="12" title="ODS 12">12</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">06</span><span class="ms-mat-item__name">Gestión de grupos de interés</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="16" title="ODS 16">16</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">07</span><span class="ms-mat-item__name">Agua</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="12" title="ODS 12">12</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">08</span><span class="ms-mat-item__name">Impacto educativo en las comunidades</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="1" title="ODS 1">1</span><span class="ms-ods-badge" data-ods="4" title="ODS 4">4</span><span class="ms-ods-badge" data-ods="5" title="ODS 5">5</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">09</span><span class="ms-mat-item__name">Colaboración con inquilinos para un futuro sostenible</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="1" title="ODS 1">1</span><span class="ms-ods-badge" data-ods="7" title="ODS 7">7</span><span class="ms-ods-badge" data-ods="12" title="ODS 12">12</span><span class="ms-ods-badge" data-ods="16" title="ODS 16">16</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">10</span><span class="ms-mat-item__name">Ética y cumplimiento regulatorio</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="16" title="ODS 16">16</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">11</span><span class="ms-mat-item__name">Programa de bienestar para colaboradores</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="4" title="ODS 4">4</span><span class="ms-ods-badge" data-ods="5" title="ODS 5">5</span></span></li>
+            <li class="ms-mat-item mls-reveal"><span class="ms-mat-item__num">12</span><span class="ms-mat-item__name">Adquisiciones sostenibles</span><span class="ms-mat-item__ods"><span class="ms-ods-badge" data-ods="7" title="ODS 7">7</span><span class="ms-ods-badge" data-ods="12" title="ODS 12">12</span><span class="ms-ods-badge" data-ods="16" title="ODS 16">16</span></span></li>
+        </ol>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 6 — CONTRIBUCIÓN A LOS ODS ===================== -->
+<section class="mls-section ms-section ms-section--navy" id="ods">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="0.05" style="--size:44vw;--top:8%;--left:70%;--c:rgba(127,199,147,0.10)"></div></div>
+    <div class="ms-container">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">Objetivos globales</p>
+            <h2 class="ms-head__title">Contribución a los ODS</h2>
+            <p class="ms-head__lead">Los seis Objetivos de Desarrollo Sostenible de la Agenda 2030 a los que contribuimos, con el impacto medible de 2025.</p>
+        </div>
+
+        <div class="ms-ods-grid ms-stagger">
+            <article class="ms-ods mls-reveal">
+                <img class="ms-ods__icon" src="{% static 'images/ods/ods1.png' %}" alt="ODS 1">
+                <div class="ms-ods__body">
+                    <h3 class="ms-ods__name">ODS 1 · Fin de la pobreza</h3>
+                    <p class="ms-ods__stat"><strong>874</strong> becarios activos apoyando a personas en vulnerabilidad.</p>
+                </div>
+            </article>
+            <article class="ms-ods mls-reveal">
+                <img class="ms-ods__icon" src="{% static 'images/ods/ods4.png' %}" alt="ODS 4">
+                <div class="ms-ods__body">
+                    <h3 class="ms-ods__name">ODS 4 · Educación de calidad</h3>
+                    <p class="ms-ods__stat"><strong>297</strong> egresados generación 2025; <strong>100%</strong> de planteles con espacios dignos.</p>
+                </div>
+            </article>
+            <article class="ms-ods mls-reveal">
+                <img class="ms-ods__icon" src="{% static 'images/ods/ods5.png' %}" alt="ODS 5">
+                <div class="ms-ods__body">
+                    <h3 class="ms-ods__name">ODS 5 · Igualdad de género</h3>
+                    <p class="ms-ods__stat"><strong>57%</strong> del equipo son mujeres; <strong>74%</strong> de las becas a mujeres.</p>
+                </div>
+            </article>
+            <article class="ms-ods mls-reveal">
+                <img class="ms-ods__icon" src="{% static 'images/ods/ods7.png' %}" alt="ODS 7">
+                <div class="ms-ods__body">
+                    <h3 class="ms-ods__name">ODS 7 · Energía asequible y limpia</h3>
+                    <p class="ms-ods__stat"><strong>+6</strong> sistemas fotovoltaicos (<strong>1,068.32 kWp</strong> instalados).</p>
+                </div>
+            </article>
+            <article class="ms-ods mls-reveal">
+                <img class="ms-ods__icon" src="{% static 'images/ods/ods12.png' %}" alt="ODS 12">
+                <div class="ms-ods__body">
+                    <h3 class="ms-ods__name">ODS 12 · Producción y consumo responsables</h3>
+                    <p class="ms-ods__stat"><strong>3,065 kg</strong> de residuos reciclados; cláusulas sostenibles en contratos.</p>
+                </div>
+            </article>
+            <article class="ms-ods mls-reveal">
+                <img class="ms-ods__icon" src="{% static 'images/ods/ods16.png' %}" alt="ODS 16">
+                <div class="ms-ods__body">
+                    <h3 class="ms-ods__name">ODS 16 · Paz, justicia e instituciones sólidas</h3>
+                    <p class="ms-ods__stat"><strong>86%</strong> de independientes; <strong>0</strong> denuncias por incumplimiento al Código.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block otherscripts %}
+<script>
+/* Barras de bono: NO son un bar chart estándar (progreso con marcadores SPT), así que
+   mantienen su diseño pero ganan SCRUB coherente: el fill crece ligado al scroll de su
+   tarjeta (reversible), aterrizando EXACTO en su --fill (progreso hacia meta 2030). Los
+   marcadores SPT quedan fijos (postes de meta). Móvil/reduced: comportamiento CSS (grow
+   al revelar / salto), sin scrub costoso. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia;
+  var reduce = mq && mq('(prefers-reduced-motion: reduce)').matches;
+  var narrow = mq && mq('(max-width: 820px)').matches;
+  var canHover = mq && mq('(hover: hover)').matches;
+  var lite = reduce || narrow || !canHover;
+
+  var bars = Array.prototype.slice.call(document.querySelectorAll('.ms-bono .ms-bar'));
+  if (!bars.length || lite) return; // lite: deja el grow-on-reveal / salto del CSS
+
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  var items = bars.map(function (bar) {
+    var fill = bar.querySelector('.ms-bar__fill');
+    var target = parseFloat(bar.style.getPropertyValue('--fill')) || 0;
+    fill.style.transition = 'none';   // el scrub controla el ancho cuadro a cuadro
+    fill.style.width = '0%';
+    return { fill: fill, target: target, card: bar.closest('.ms-bono') || bar };
+  });
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight || 1;
+    items.forEach(function (it) {
+      var r = it.card.getBoundingClientRect();
+      var p = ((vh * 0.85) - r.top) / (vh * 0.5); p = p < 0 ? 0 : (p > 1 ? 1 : p);
+      it.fill.style.width = (it.target * ease(p)).toFixed(2) + '%';
+    });
+    ticking = false;
+  }
+  function onScroll() { if (!ticking) { requestAnimationFrame(update); ticking = true; } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('load', update);
+  update();
+})();
+</script>
+{% endblock %}

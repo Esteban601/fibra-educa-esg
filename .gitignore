@@ -1,0 +1,20 @@
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+staticfiles/
+db.sqlite3
+.DS_Store
+*.idea/
+.idea/
+*.icloud
+.nosync
+
+# IAS 2025: crudas y PDF fuente NO versionados; la selección curada SÍ
+ias2025_assets/raw/
+ias2025_assets/*.pdf
+# Personas identificables sin autorización de uso web — NO versionar, NO deploy
+ias2025_assets/seleccion/_NO_USAR_sin_autorizacion/

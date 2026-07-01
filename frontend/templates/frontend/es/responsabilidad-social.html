@@ -1,0 +1,330 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{# =========================================================================
+   PÁGINA 3 — RESPONSABILIDAD SOCIAL (Entorno Social). Fuente: IAS 2025 pp.56-65.
+   Cero invención. CERO fotos de personas (sin autorización, CLAUDE.md §6.3):
+   página tipográfica / de datos. Counters scroll-driven del kit.
+   ========================================================================= #}
+
+{% block otherstyles %}
+<link rel="stylesheet" href="{% static 'css/responsabilidad-social.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== SECCIÓN 1 — HERO (campus ULA + overlay azul, sin personas) ===================== -->
+<section class="mls-hero ms-hero-bg has-image" data-depth-hero>
+    <div class="mls-hero__image">
+        <img src="{% static 'images/ias2025/educa-ula-campus.jpg' %}" alt="Campus universitario del portafolio de Fibra Educa">
+    </div>
+    <div class="mls-hero__overlay" aria-hidden="true"></div>
+    <!-- Plano MEDIO de profundidad: formas de marca translúcidas (parallax ~0.15 vía page-depth.js). -->
+    <div class="mls-hero__shapes" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <circle cx="985" cy="175" r="158" fill="none" stroke="rgba(127,199,147,0.34)" stroke-width="1.5"/>
+            <circle cx="1072" cy="108" r="56" fill="rgba(127,199,147,0.06)"/>
+            <circle cx="162" cy="655" r="235" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M105 155 Q 430 55 730 150" fill="none" stroke="rgba(127,199,147,0.18)" stroke-width="1.5"/>
+        </svg>
+    </div>
+    <div class="mls-hero__grain" aria-hidden="true"></div>
+    <div class="mls-hero__content">
+        <span class="mls-hero__eyebrow"><span class="mls-hero__eyebrow-text">Responsabilidad Social</span></span>
+        <h1 class="mls-hero__title">
+            <span class="mls-reveal-line"><span>Nuestra gente es el motor</span></span>
+            <span class="mls-reveal-line"><span>del propósito</span></span>
+        </h1>
+        <p class="mls-hero__lead">
+            Construimos un entorno laboral equitativo, seguro y en constante desarrollo,
+            convencidos de que el bienestar de nuestro equipo sostiene el valor que creamos.
+        </p>
+        <div class="mls-hero__divider"></div>
+        <div class="mls-hero__ctas">
+            <a class="mls-cta mls-cta--white" data-magnetic href="#equipo"><span>Nuestro equipo en cifras</span></a>
+            <a class="mls-cta mls-cta--outline" href="{% url 'gobernanza' %}"><span>Conoce nuestro Gobierno Corporativo</span></a>
+        </div>
+    </div>
+    <div class="mls-hero__scroll-hint" aria-hidden="true">
+        <span class="mls-hero__scroll-label">Desliza</span>
+        <svg class="mls-hero__scroll-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 2 — APERTURA EDITORIAL (asimétrica) ===================== -->
+<section class="mls-section ms-section ms-section--white" id="equipo">
+    <div class="ms-container ms-container--wide">
+        <div class="rs-open">
+            <div class="rs-open__intro mls-reveal">
+                <p class="ms-eyebrow">Nuestro equipo</p>
+                <p class="rs-open__lead">Un equipo de 42 personas, deliberadamente diverso.</p>
+                <p class="rs-open__body">
+                    La diversidad profesional, cultural y de género es esencial en nuestra cultura organizacional.
+                    Impulsamos el desarrollo con base en el <strong>talento y el mérito</strong>, sin distinción de
+                    género, y construimos un entorno equitativo, seguro y en constante formación.
+                </p>
+            </div>
+            <div class="rs-hero-fig mls-reveal">
+                <div class="rs-hero-fig__num"><span class="rs-count" data-count-to="57">57</span><small>%</small></div>
+                <p class="rs-hero-fig__lbl"><strong>mujeres en la plantilla</strong> — una proporción poco común en el sector inmobiliario.</p>
+                <div class="rs-substats">
+                    <div><span class="rs-substat__num rs-count" data-count-to="42">42</span><span class="rs-substat__lbl">Colaboradores</span></div>
+                    <div><span class="rs-substat__num"><span class="rs-count" data-count-to="620">620</span> hrs</span><span class="rs-substat__lbl">Capacitación en 2025</span></div>
+                    <div><span class="rs-substat__num"><span class="rs-count" data-count-to="85">85</span>%</span><span class="rs-substat__lbl">NPS de clima laboral</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 3 — PIEZA FIRMA: LA EQUIDAD ===================== -->
+<section class="mls-section ms-section ms-section--cream" id="equidad">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="0.06" style="--size:34vw;--top:-8%;--left:78%;--c:rgba(89,169,113,0.09)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <div class="ms-head mls-reveal">
+            <p class="ms-eyebrow">La equidad, en datos</p>
+            <h2 class="ms-head__title">Así se ve la equidad en Fibra Educa</h2>
+            <p class="ms-head__lead">Sin maquillar: mostramos la representación de género por nivel y el índice de paridad salarial, tal como están.</p>
+        </div>
+
+        <div class="rs-equity-grid ms-stagger">
+            <!-- Mujeres por categoría (referencia 50% = paridad) -->
+            <div class="rs-viz mls-reveal">
+                <h3 class="rs-viz__title">Mujeres por categoría laboral</h3>
+                <p class="rs-viz__sub">% de mujeres en cada nivel · <span class="rs-cat__reflabel">línea: 50% (paridad)</span></p>
+                <div class="rs-cat">
+                    <div class="rs-cat__row">
+                        <div class="rs-cat__head"><span class="rs-cat__name">Ejecutivos</span><span class="rs-cat__val">43%</span></div>
+                        <div class="rs-cat__track"><span class="rs-cat__fill" style="--w: 43%;"></span></div>
+                    </div>
+                    <div class="rs-cat__row">
+                        <div class="rs-cat__head"><span class="rs-cat__name">Mandos medios</span><span class="rs-cat__val">50%</span></div>
+                        <div class="rs-cat__track"><span class="rs-cat__fill" style="--w: 50%;"></span></div>
+                    </div>
+                    <div class="rs-cat__row">
+                        <div class="rs-cat__head"><span class="rs-cat__name">Operativo</span><span class="rs-cat__val">63%</span></div>
+                        <div class="rs-cat__track"><span class="rs-cat__fill" style="--w: 63%;"></span></div>
+                    </div>
+                </div>
+                <p class="rs-note">Reclutamiento sin sesgos e igualdad de oportunidades (DEI). En el Comité Técnico, 43% son mujeres.</p>
+            </div>
+
+            <!-- Paridad salarial (referencia 1.00) -->
+            <div class="rs-viz mls-reveal">
+                <h3 class="rs-viz__title">Índice de paridad salarial</h3>
+                <p class="rs-viz__sub">remuneración mujer/hombre por categoría · 1.00 = paridad</p>
+                <div class="rs-parity">
+                    <div class="rs-parity__scale" aria-hidden="true">
+                        <span class="rs-parity__reflabel">1.00 · paridad</span>
+                    </div>
+                    <div class="rs-parity__row">
+                        <div class="rs-parity__head"><span class="rs-parity__cat">Ejecutivos</span><span class="rs-parity__val rs-parity__val--above">1.04</span></div>
+                        <div class="rs-parity__track"><span class="rs-parity__fill rs-parity__fill--above" style="--w: 86.67%;"></span></div>
+                    </div>
+                    <div class="rs-parity__row">
+                        <div class="rs-parity__head"><span class="rs-parity__cat">Mandos medios</span><span class="rs-parity__val rs-parity__val--below">0.93</span></div>
+                        <div class="rs-parity__track"><span class="rs-parity__fill rs-parity__fill--below" style="--w: 77.5%;"></span></div>
+                    </div>
+                    <div class="rs-parity__row">
+                        <div class="rs-parity__head"><span class="rs-parity__cat">Operativos</span><span class="rs-parity__val rs-parity__val--below">0.96</span></div>
+                        <div class="rs-parity__track"><span class="rs-parity__fill rs-parity__fill--below" style="--w: 80%;"></span></div>
+                    </div>
+                </div>
+                <p class="rs-note">Las diferencias se determinan por factores objetivos (experiencia, antigüedad, responsabilidad), nunca por género. Calculado sin la persona mejor pagada.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 4 — CITA ANCLA DE CULTURA ===================== -->
+<section class="mls-section ms-section ms-section--navy">
+    <div class="ms-container">
+        <figure class="rs-anchor mls-reveal">
+            <blockquote class="rs-anchor__text">Estamos convencidos de que el bienestar integral de nuestro equipo es la base para crecer juntos.</blockquote>
+            <figcaption class="rs-anchor__src">Fibra Educa</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 5 — DESARROLLO Y BIENESTAR (ritmo editorial) ===================== -->
+<section class="mls-section ms-section ms-section--white" id="bienestar">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="-0.05" style="--size:30vw;--top:58%;--left:-9%;--c:rgba(35,53,107,0.06)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <!-- Banda de capacitación: cifra dominante + temas -->
+        <div class="rs-cap mls-reveal">
+            <div class="rs-cap__fig">
+                <p class="ms-eyebrow">Desarrollo</p>
+                <div class="rs-cap__num"><span class="rs-count" data-count-to="620">620</span><small>horas de capacitación en 2025</small></div>
+                <p class="rs-cap__detail"><strong>15.90 hrs</strong> promedio por colaborador capacitado · <strong>39 colaboradores (92.85% de la plantilla)</strong>, bajo un Modelo Integral de Desarrollo Humano.</p>
+            </div>
+            <div>
+                <div class="rs-tags">
+                    <span class="rs-tag">Código de Conducta</span>
+                    <span class="rs-tag">Prevención de Lavado de Dinero</span>
+                    <span class="rs-tag">Sostenibilidad</span>
+                    <span class="rs-tag">Legal</span>
+                    <span class="rs-tag">Finanzas</span>
+                    <span class="rs-tag">Liderazgo y gestión</span>
+                    <span class="rs-tag">Seguridad en el trabajo</span>
+                    <span class="rs-tag">Educación financiera (BBVA)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ms-head mls-reveal" style="margin-top: clamp(3rem,7vw,5rem);">
+            <p class="ms-eyebrow">Salud, seguridad y bienestar</p>
+            <h2 class="ms-head__title">Un entorno seguro para crecer</h2>
+        </div>
+
+        <!-- ANCLA: las cifras duras (antes enterradas en los bullets) como protagonistas.
+             Números grandes con count-up, coherente con el 57%/620 de esta página. Cero invención:
+             100%, 75% y NPS 85% ya estaban en el texto original. -->
+        <div class="rs-safety-anchor ms-stagger">
+            <div class="rs-safety-stat mls-reveal">
+                <span class="rs-safety-stat__num"><span class="rs-count" data-count-to="100">100</span>%</span>
+                <span class="rs-safety-stat__lbl">Cobertura en salud y seguridad ocupacional</span>
+            </div>
+            <div class="rs-safety-stat mls-reveal">
+                <span class="rs-safety-stat__num"><span class="rs-count" data-count-to="75">75</span>%</span>
+                <span class="rs-safety-stat__lbl">Participación en la encuesta de clima (NOM-035)</span>
+            </div>
+            <div class="rs-safety-stat mls-reveal">
+                <span class="rs-safety-stat__num"><span class="rs-count" data-count-to="85">85</span>%</span>
+                <span class="rs-safety-stat__lbl">NPS de promotores · clima laboral</span>
+            </div>
+        </div>
+
+        <!-- SOPORTE: texto cualitativo podado a lo esencial (las cifras ya viven arriba). -->
+        <div class="rs-sec-grid mls-reveal">
+            <div class="rs-pillar">
+                <h3 class="rs-pillar__title">Salud y seguridad ocupacional</h3>
+                <ul class="rs-list">
+                    <li>Sistema integral de gestión que cubre a toda la plantilla, con procedimientos alineados a las guías de la <strong>STPS</strong>.</li>
+                    <li>Espacios seguros: ergonomía, rutas de evacuación y medidas preventivas durante las remodelaciones.</li>
+                </ul>
+            </div>
+            <div class="rs-pillar">
+                <h3 class="rs-pillar__title">Bienestar y clima laboral</h3>
+                <ul class="rs-list">
+                    <li>Salario base competitivo y <strong>bono anual</strong> por cumplimiento de métricas.</li>
+                    <li>Licencias de maternidad y paternidad, con horarios flexibles al reincorporarse.</li>
+                    <li>Plataforma de bienestar y salud emocional para todo el equipo.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SECCIÓN 5 — CUÉNTAME ===================== -->
+<section class="mls-section ms-section ms-section--navy" id="cuentame">
+    <div class="ms-orb-layer" aria-hidden="true"><div class="ms-orb" data-orb="0.05" style="--size:42vw;--top:6%;--left:72%;--c:rgba(127,199,147,0.10)"></div></div>
+    <div class="ms-container ms-container--wide">
+        <div class="rs-cuentame">
+            <div class="rs-cuentame__intro mls-reveal">
+                <p class="ms-eyebrow">Canal de escucha</p>
+                <h2 class="rs-cuentame__title">Plataforma “Cuéntame”</h2>
+                <p class="rs-cuentame__lead">
+                    Nuestra plataforma digital de salud emocional y cumplimiento de la NOM-035 sobre factores de
+                    riesgo psicosocial, disponible para el <strong>100% de los colaboradores</strong>.
+                </p>
+                <ul class="rs-cuentame__list">
+                    <li>Charlas semanales con expertos en bienestar emocional.</li>
+                    <li>Tres sesiones incluidas de terapia cognitivo-conductual.</li>
+                    <li>Clases de yoga y meditación.</li>
+                    <li>“Ruta del Bienestar”: plan personalizado de equilibrio emocional y gestión del estrés.</li>
+                    <li>Evaluaciones para identificar niveles y origen del estrés.</li>
+                </ul>
+                <p class="rs-cuentame__note">
+                    “Cuéntame” es un canal de escucha y cuidado emocional. El reporte formal de conductas indebidas
+                    se realiza por la <strong>Línea de Denuncia</strong>, descrita en Gobernanza.
+                </p>
+            </div>
+
+            <div class="rs-cuentame__stats mls-reveal">
+                <div class="rs-cuentame__stat">
+                    <div class="rs-cuentame__stat-val">18.9%</div>
+                    <p class="rs-cuentame__stat-lbl">de los colaboradores se registraron en la plataforma en 2025.</p>
+                </div>
+                <div class="rs-cuentame__stat">
+                    <div class="rs-cuentame__stat-val">57.1%</div>
+                    <p class="rs-cuentame__stat-lbl">accedió por primera vez a un servicio de salud mental.</p>
+                </div>
+                <div class="rs-cuentame__stat">
+                    <div class="rs-cuentame__stat-val">20%</div>
+                    <p class="rs-cuentame__stat-lbl">evaluó sus niveles de estrés, sin identificarse casos de estrés alto.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block otherscripts %}
+<script>
+/* Elevación RS: count-up de cifras firma + scrub de las barras de equidad.
+   Cero invención: todo aterriza EXACTO. Paridad HONESTA: colores above/below intactos.
+   Móvil/reduced: estático (cifras finales, barras grow-on-reveal del CSS). */
+(function () {
+  'use strict';
+  var mq = window.matchMedia;
+  var reduce = mq && mq('(prefers-reduced-motion: reduce)').matches;
+  var narrow = mq && mq('(max-width: 820px)').matches;
+  var canHover = mq && mq('(hover: hover)').matches;
+  var lite = reduce || narrow || !canHover;
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function fmt(v) { return Math.round(v).toLocaleString('es-MX'); }
+
+  /* ---------- Count-up de cifras firma (57 · 42 · 620 · 85) — aterriza EXACTO ---------- */
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.rs-count'));
+    if (!els.length) return;
+    if (lite || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.textContent = fmt(parseFloat(el.dataset.countTo) || 0); });
+      return;
+    }
+    function run(el) {
+      var target = parseFloat(el.dataset.countTo); if (isNaN(target)) return;
+      var t0 = null, dur = 1100;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        el.textContent = fmt(target * ease(p));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(target); // valor REAL exacto
+      }
+      requestAnimationFrame(step);
+    }
+    var io = new IntersectionObserver(function (ents, obs) {
+      ents.forEach(function (e) { if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.4 });
+    els.forEach(function (el) { el.textContent = '0'; io.observe(el); });
+  })();
+
+  /* ---------- Scrub de barras de equidad (mantienen diseño con línea de referencia + colores honestos) ---------- */
+  (function () {
+    var fills = Array.prototype.slice.call(document.querySelectorAll('.rs-cat__fill, .rs-parity__fill'));
+    if (!fills.length || lite) return; // lite: grow-on-reveal / salto del CSS
+    var items = fills.map(function (f) {
+      var target = parseFloat(f.style.getPropertyValue('--w')) || 0;
+      f.style.transition = 'none'; f.style.width = '0%';
+      return { f: f, target: target, card: f.closest('.rs-viz') || f };
+    });
+    var ticking = false;
+    function update() {
+      var vh = window.innerHeight || 1;
+      items.forEach(function (it) {
+        var r = it.card.getBoundingClientRect();
+        var p = ((vh * 0.85) - r.top) / (vh * 0.5); p = p < 0 ? 0 : (p > 1 ? 1 : p);
+        it.f.style.width = (it.target * ease(p)).toFixed(2) + '%';
+      });
+      ticking = false;
+    }
+    function onScroll() { if (!ticking) { requestAnimationFrame(update); ticking = true; } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('load', update);
+    update();
+  })();
+})();
+</script>
+{% endblock %}

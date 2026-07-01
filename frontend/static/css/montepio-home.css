@@ -1,0 +1,1492 @@
+/* =============================================================================
+   Montepío Luz Saviñón - Estilos del Home (Fase 1.7: wow institucional)
+   Identidad ESG propia, nivel editorial premium (JP Morgan Insights / Stripe Press
+   / Patek Heritage / Apple ESG). Requiere montepio-design-system.css ANTES.
+   Nota: en archivos .css NO se procesa {% static %}; las texturas usan rutas
+   literales /static/...  Patrones documentados en docs/patterns.md.
+   ============================================================================= */
+
+/* =============================================================================
+   Encabezado de sección (eyebrow rojo + H2 + línea dorada + lead)
+   ============================================================================= */
+.mls-section__head {
+  max-width: 820px;
+  margin-bottom: clamp(var(--mls-space-8), 5vw, var(--mls-space-16));
+}
+
+.mls-section__title {
+  margin: 0;
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-semibold);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--mls-black);
+  text-wrap: balance;
+}
+
+.mls-section__divider {
+  width: 60px;
+  height: 1.5px;
+  margin: var(--mls-space-4) 0 var(--mls-space-6);
+  background: var(--mls-gold);
+  opacity: 0.7;
+  border: 0;
+}
+
+.mls-section__lead {
+  margin: 0;
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-lg);
+  line-height: var(--mls-leading-relaxed);
+  color: var(--mls-gray-700);
+  max-width: 640px;
+}
+
+/* Sección crema con textura de papel sutil. */
+.mls-section--cream {
+  background: var(--mls-cream);
+  position: relative;
+}
+
+.mls-section--cream::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* Textura de papel de Montepío eliminada (asset no portado). Reactivar con una
+     textura propia de EDUCA cuando exista (archivo en images/edu/, referencia CSS background). */
+  background-size: cover;
+  background-position: center;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.mls-section--cream > .mls-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =============================================================================
+   PATRÓN 1: .mls-hero (cinematográfico, imagen panorámica fachada MLS)
+   ============================================================================= */
+.mls-hero {
+  position: relative;
+  min-height: clamp(560px, 78vh, 760px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .mls-hero { min-height: clamp(520px, 92vh, 720px); }
+}
+
+.mls-hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.mls-hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  transform: scale(1.0);
+  animation: mlsKenBurns 28s ease-in-out infinite alternate;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .mls-hero__image img { object-position: center 50%; }
+}
+
+@keyframes mlsKenBurns {
+  0%   { transform: scale(1.0) translate(0, 0); }
+  100% { transform: scale(1.18) translate(-1.2%, -0.8%); }
+}
+
+.mls-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(33,32,30,0.55) 0%, rgba(33,32,30,0.78) 60%, rgba(33,32,30,0.92) 100%),
+    radial-gradient(ellipse at 30% 50%, rgba(35, 53, 107,0.12), transparent 60%),
+    radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.4) 100%);
+}
+
+.mls-hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: mlsGrainShift 8s steps(10) infinite;
+}
+
+@keyframes mlsGrainShift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+.mls-hero__content {
+  position: relative;
+  z-index: 5;
+  max-width: 880px;
+  padding: clamp(2rem, 6vw, 5rem);
+  padding-top: clamp(6rem, 10vh, 8rem);   /* FIX 2: respiración bajo el header fijo */
+  padding-bottom: clamp(4rem, 8vh, 6rem);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mls-hero__eyebrow {
+  display: inline-block;
+  position: relative;
+  margin-bottom: var(--mls-space-8);
+}
+
+.mls-hero__eyebrow-text {
+  font-family: var(--mls-font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--mls-gold);
+  opacity: 0.92;
+  display: inline-block;
+  position: relative;
+}
+
+.mls-hero__eyebrow-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 1px;
+  background: var(--mls-gold);
+  opacity: 0.5;
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: mlsEyebrowLine 800ms cubic-bezier(0.65, 0, 0.35, 1) 200ms forwards;
+}
+
+@keyframes mlsEyebrowLine { to { transform: scaleX(1); } }
+
+.mls-hero__title {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  color: #FFFFFF;
+  max-width: 780px;
+  margin: 0;
+}
+
+.mls-reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.mls-reveal-line > span {
+  display: block;
+  transform: translateY(110%);
+  animation: mlsLineReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mls-reveal-line:nth-child(1) > span { animation-delay: 150ms; }
+.mls-reveal-line:nth-child(2) > span { animation-delay: 270ms; }
+.mls-reveal-line:nth-child(3) > span { animation-delay: 390ms; }
+
+@keyframes mlsLineReveal { to { transform: translateY(0); } }
+
+.mls-hero__lead {
+  font-family: var(--mls-font-body);
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+  color: rgba(255,255,255,0.82);
+  max-width: 580px;
+  margin: var(--mls-space-8) 0 0 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: mlsFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) 900ms forwards;
+}
+
+@keyframes mlsFadeUp { to { opacity: 1; transform: translateY(0); } }
+
+.mls-hero__divider {
+  width: 80px;
+  height: 1.5px;
+  background: var(--mls-gold);
+  opacity: 0.7;
+  margin: var(--mls-space-10) 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: mlsEyebrowLine 700ms cubic-bezier(0.65, 0, 0.35, 1) 1200ms forwards;
+}
+
+.mls-hero__ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: mlsFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) 1400ms forwards;
+}
+
+.mls-cta {
+  display: inline-block;
+  padding: 16px 36px;
+  border-radius: 999px;
+  font-family: var(--mls-font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+  will-change: transform;
+}
+
+.mls-cta--white {
+  background: #FFFFFF;
+  color: var(--mls-red-primary);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.mls-cta--white:hover {
+  background: var(--mls-cream);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+  transform: translateY(-2px);
+}
+
+.mls-cta--outline {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255,255,255,0.7);
+}
+
+.mls-cta--outline:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: #FFFFFF;
+}
+
+/* FIX 4E: shimmer sutil en el CTA blanco (estilo Linear). */
+.mls-cta--white { overflow: hidden; }
+
+.mls-cta--white::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.mls-cta--white:hover::before { transform: translateX(100%); }
+
+/* FIX 4E: underline animado en el CTA outline (crece desde la izquierda). */
+.mls-cta--outline span {
+  position: relative;
+}
+
+.mls-cta--outline span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: #FFFFFF;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-cta--outline:hover span::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mls-hero__scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: mlsFadeIn 800ms ease-out 2000ms forwards;
+}
+
+@keyframes mlsFadeIn { to { opacity: 0.7; } }
+
+.mls-hero__scroll-label {
+  font-family: var(--mls-font-body);
+  font-size: 0.6875rem;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+}
+
+.mls-hero__scroll-arrow {
+  animation: mlsScrollArrowFall 1.6s ease-in-out infinite;
+}
+
+@keyframes mlsScrollArrowFall {
+  0%   { transform: translateY(0); opacity: 0.8; }
+  60%  { transform: translateY(8px); opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 0.8; }
+}
+
+/* =============================================================================
+   PATRÓN 2: .mls-kpi (card blanca, border-top rojo, delta pill con pop)
+   ============================================================================= */
+.mls-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mls-space-8);
+}
+
+.mls-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mls-space-2);
+  padding: var(--mls-space-8);
+  background: var(--mls-white);
+  border-top: 3px solid var(--mls-red-primary);
+  border-radius: var(--mls-radius-md);
+  box-shadow: 0 4px 20px rgba(33, 32, 30, 0.06);
+}
+
+/* Hover solo de sombra (sin transform: .mls-kpi también es .mls-reveal y su
+   transición de transform es de 800ms; un lift por transform se vería lento). */
+.mls-kpi:hover {
+  box-shadow: 0 8px 28px rgba(33, 32, 30, 0.10);
+}
+
+.mls-kpi__value {
+  margin: 0;
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-bold);
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
+  line-height: 1;
+  color: var(--mls-black);
+}
+
+.mls-kpi__suffix {
+  margin-left: 0.4em;
+  font-family: var(--mls-font-body);
+  font-weight: var(--mls-weight-medium);
+  font-size: var(--mls-text-lg);
+  color: var(--mls-charcoal);
+}
+
+/* Delta: oculto hasta el "pop" tras el counter (JS añade .is-popped). */
+.mls-kpi__delta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 4px 10px;
+  border-radius: var(--mls-radius-pill);
+  background: rgba(35, 53, 107, 0.08);
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-xs);
+  font-weight: var(--mls-weight-semibold);
+  color: var(--mls-red-primary);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 400ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mls-kpi__delta.is-popped {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mls-kpi__delta::before {
+  content: "\25B2";
+  font-size: 0.8em;
+}
+
+.mls-kpi__label {
+  margin: var(--mls-space-3) 0 0;
+  font-family: var(--mls-font-body);
+  font-weight: var(--mls-weight-medium);
+  font-size: var(--mls-text-base);
+  line-height: 1.4;
+  color: var(--mls-charcoal);
+}
+
+/* =============================================================================
+   PATRÓN 3: .mls-eje (card con imagen + tilt 3D + número y línea dorada)
+   ============================================================================= */
+.mls-ejes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--mls-space-6);
+}
+
+/* .mls-eje = wrapper de scroll-reveal (transform translateY); .mls-eje__card = target
+   de vanilla-tilt (transform 3D inline). Separados para no pelear por transform. */
+.mls-eje { display: flex; }
+
+.mls-eje__card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--mls-white);
+  border-radius: var(--mls-radius-md);
+  border-top: 2px solid transparent;
+  box-shadow: var(--mls-shadow-sm);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow var(--mls-duration-base) var(--mls-ease-out),
+              border-color var(--mls-duration-base) var(--mls-ease-out);
+}
+
+.mls-eje__card:hover {
+  box-shadow: 0 12px 40px rgba(35, 53, 107, 0.12), 0 4px 16px rgba(33, 32, 30, 0.08);
+  border-top-color: var(--mls-gold);
+}
+
+.mls-eje__card:hover .mls-eje__image img {
+  transform: scale(1.05);
+  filter: saturate(1.15);
+}
+
+.mls-eje__card:hover .mls-eje__title { color: var(--mls-red-primary); }
+
+.mls-eje__image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+}
+
+.mls-eje__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-eje__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(33,32,30,0.35) 100%);
+  pointer-events: none;
+}
+
+.mls-eje__body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--mls-space-6) var(--mls-space-6) var(--mls-space-8);
+}
+
+.mls-eje__number {
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-bold);
+  font-size: var(--mls-text-3xl);
+  line-height: 1;
+  color: var(--mls-red-primary);
+}
+
+.mls-eje__divider {
+  width: 24px;
+  height: 1px;
+  margin: var(--mls-space-3) 0 var(--mls-space-4);
+  background: var(--mls-gold);
+  opacity: 0.6;
+}
+
+.mls-eje__title {
+  margin: 0 0 var(--mls-space-3);
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-semibold);
+  font-size: var(--mls-text-xl);
+  line-height: 1.25;
+  color: var(--mls-black);
+  transition: color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-eje__copy {
+  margin: 0;
+  font-family: var(--mls-font-body);
+  font-weight: var(--mls-weight-regular);
+  font-size: var(--mls-text-base);
+  line-height: var(--mls-leading-normal);
+  color: var(--mls-charcoal);
+}
+
+/* =============================================================================
+   PATRÓN 4 (v3): .mls-aspecto editorial (composición simple) + reveal clip-path
+   Layout original (número + divisor dorado + título + copy) sobre crema.
+   Reveal: barrido clip-path desde la derecha + línea dorada dibujándose en cascada.
+   ============================================================================= */
+.mls-aspectos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mls-space-12);
+}
+
+.mls-aspecto {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);        /* oculto, cortado desde la derecha */
+  transition: opacity 100ms ease;
+}
+
+.mls-aspecto.is-revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);           /* barrido izquierda -> derecha */
+  transition: opacity 200ms ease,
+              clip-path 1400ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mls-aspecto__number {
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-regular);
+  font-size: clamp(3.25rem, 5.5vw, 4.5rem);
+  line-height: 1;
+  color: var(--mls-red-primary);
+}
+
+.mls-aspecto__divider {
+  width: 60px;
+  height: 1.5px;
+  background: var(--mls-gold);
+  opacity: 0.85;
+  border: 0;
+  margin: var(--mls-space-4) 0 var(--mls-space-6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 600ms;             /* la línea se dibuja tras iniciar el clip-path */
+}
+
+.mls-aspecto.is-revealed .mls-aspecto__divider { transform: scaleX(1); }
+
+.mls-aspecto__title {
+  margin: 0 0 var(--mls-space-4);
+  font-family: var(--mls-font-display);
+  font-weight: var(--mls-weight-semibold);
+  font-size: var(--mls-text-2xl);
+  line-height: 1.25;
+  color: var(--mls-black);
+}
+
+.mls-aspecto__copy {
+  margin: 0;
+  max-width: 480px;
+  font-family: var(--mls-font-body);
+  font-weight: var(--mls-weight-regular);
+  font-size: var(--mls-text-base);
+  line-height: var(--mls-leading-relaxed);
+  color: var(--mls-charcoal);
+}
+
+/* Stagger entre aspectos: el bloque y su línea dorada con delay creciente.
+   (Deben ir DESPUÉS de .is-revealed para ganar la cascada del transition-delay.) */
+.mls-aspecto:nth-child(1) { transition-delay: 0ms; }
+.mls-aspecto:nth-child(1) .mls-aspecto__divider { transition-delay: 600ms; }
+.mls-aspecto:nth-child(2) { transition-delay: 180ms; }
+.mls-aspecto:nth-child(2) .mls-aspecto__divider { transition-delay: 780ms; }
+.mls-aspecto:nth-child(3) { transition-delay: 360ms; }
+.mls-aspecto:nth-child(3) .mls-aspecto__divider { transition-delay: 960ms; }
+.mls-aspecto:nth-child(4) { transition-delay: 540ms; }
+.mls-aspecto:nth-child(4) .mls-aspecto__divider { transition-delay: 1140ms; }
+
+/* Hover: la línea dorada se extiende sin heredar el delay de entrada. */
+.mls-aspecto:hover .mls-aspecto__divider {
+  width: 80px;
+  transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 768px) {
+  .mls-aspectos-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mls-aspecto {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .mls-aspecto__divider {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+}
+
+/* =============================================================================
+   Scroll reveal global (JS añade .is-revealed)
+   ============================================================================= */
+.mls-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.mls-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FIX 4H: fade-in muy sutil del fondo de cada sección al entrar al viewport */
+.mls-section {
+  opacity: 0.96;
+  transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-section.is-in-view { opacity: 1; }
+
+/* =============================================================================
+   Responsive
+   ============================================================================= */
+@media (max-width: 992px) {
+  .mls-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mls-ejes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+@media (max-width: 576px) {
+  .mls-kpi-grid { grid-template-columns: 1fr; }
+  .mls-ejes-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   Reduced motion (a11y): neutraliza TODA animación del home
+   ============================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .mls-hero__image img,
+  .mls-hero__grain,
+  .mls-hero__scroll-arrow {
+    animation: none !important;
+  }
+
+  .mls-hero__eyebrow-text::after,
+  .mls-reveal-line > span,
+  .mls-hero__lead,
+  .mls-hero__divider,
+  .mls-hero__ctas,
+  .mls-hero__scroll-hint {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .mls-kpi__delta { opacity: 1; transform: none; transition: none; }
+
+  .mls-reveal { opacity: 1; transform: none; transition: none; }
+
+  .mls-section { opacity: 1; transition: none; }
+
+  .mls-hero__content { transform: none !important; opacity: 1 !important; }
+}
+
+/* =============================================================================
+   GPU acceleration / scroll behavior (FIX 8C) - scroll más fluido con Lenis
+   ============================================================================= */
+body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
+}
+
+#header,
+.preloader,
+.mls-hero__scroll-hint {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* =============================================================================
+   FIX 1/2 (1.9): overrides de layout. montepio-home.css carga DESPUÉS de header.css
+   y del design system, así que estas reglas ganan por orden (sin !important), donde
+   el <style> del header (que renderiza al inicio del body) perdía.
+   ============================================================================= */
+/* tania.css y critical_min.css fijan `body { padding: 0 !important }` (legacy, no editables);
+   solo `html body` + !important (mayor especificidad) les gana, sin importar el orden de carga. */
+html body { padding-top: 80px !important; }
+
+#header .header-inner {
+  max-width: 1640px;
+  margin-inline: auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 767px) {
+  html body { padding-top: 72px !important; }
+  #header .header-inner { padding: 0 24px; }
+}
+
+/* =============================================================================
+   Fase 1.10.A v2: KPIs monumentales (grid editorial) + mapa interactivo 32 estados
+   Composición tipográfica monumental (taste) + motion orquestado (emil) + a11y.
+   ============================================================================= */
+
+/* --- KPIs monumentales: grid editorial con líneas divisorias --- */
+.mls-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: var(--mls-space-12);
+  position: relative;
+}
+
+/* Línea horizontal divisoria entre fila 1 y fila 2 */
+.mls-stats-grid::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(33, 32, 30, 0.08);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 1200ms cubic-bezier(0.65, 0, 0.35, 1) 800ms;
+}
+
+.mls-stats-grid.is-revealed::after { transform: scaleX(1); }
+
+.mls-stat {
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem);
+  position: relative;
+  text-align: left;
+}
+
+/* Líneas verticales divisorias entre columnas */
+.mls-stat:not(:nth-child(3n))::after {
+  content: '';
+  position: absolute;
+  top: 25%;
+  right: 0;
+  bottom: 25%;
+  width: 1px;
+  background: rgba(33, 32, 30, 0.08);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 1000ms cubic-bezier(0.65, 0, 0.35, 1) 400ms;
+}
+
+.mls-stats-grid.is-revealed .mls-stat:not(:nth-child(3n))::after { transform: scaleY(1); }
+
+.mls-stat__number-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+  margin-bottom: var(--mls-space-3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-stats-grid.is-revealed .mls-stat__number-wrap { opacity: 1; transform: translateY(0); }
+
+.mls-stat__number {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 5.5vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--mls-black);
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-stat__suffix {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  color: var(--mls-black);
+  opacity: 0.7;
+  letter-spacing: -0.02em;
+}
+
+.mls-stat__divider {
+  width: 0;
+  height: 1.5px;
+  background: var(--mls-gold);
+  opacity: 0.85;
+  margin: var(--mls-space-5) 0 var(--mls-space-4);
+  transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-stats-grid.is-revealed .mls-stat__divider { width: 60px; }
+.mls-stat:hover .mls-stat__divider { width: 80px; }
+
+.mls-stat__label {
+  font-family: var(--mls-font-body);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(33, 32, 30, 0.78);
+  line-height: 1.45;
+  margin: 0 0 var(--mls-space-5) 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-stats-grid.is-revealed .mls-stat__label { opacity: 1; transform: translateY(0); }
+
+.mls-stat__delta {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(35, 53, 107, 0.06);
+  color: var(--mls-red-primary);
+  border-radius: 999px;
+  font-family: var(--mls-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 240ms ease;
+}
+
+.mls-stats-grid.is-revealed .mls-stat__delta { opacity: 1; transform: scale(1); }
+
+.mls-stat__delta--neutral {
+  background: rgba(33, 32, 30, 0.05);
+  color: var(--mls-gray-700, #56514A);
+}
+
+.mls-stat:hover .mls-stat__delta { background: rgba(35, 53, 107, 0.12); }
+.mls-stat:hover .mls-stat__number { transform: scale(1.02); }
+
+/* Stagger por stat (number-wrap, label, delta) */
+.mls-stat[data-stat-index="0"] .mls-stat__number-wrap { transition-delay: 100ms; }
+.mls-stat[data-stat-index="1"] .mls-stat__number-wrap { transition-delay: 220ms; }
+.mls-stat[data-stat-index="2"] .mls-stat__number-wrap { transition-delay: 340ms; }
+.mls-stat[data-stat-index="3"] .mls-stat__number-wrap { transition-delay: 900ms; }
+.mls-stat[data-stat-index="4"] .mls-stat__number-wrap { transition-delay: 1020ms; }
+.mls-stat[data-stat-index="5"] .mls-stat__number-wrap { transition-delay: 1140ms; }
+
+.mls-stat[data-stat-index="0"] .mls-stat__label { transition-delay: 1400ms; }
+.mls-stat[data-stat-index="1"] .mls-stat__label { transition-delay: 1520ms; }
+.mls-stat[data-stat-index="2"] .mls-stat__label { transition-delay: 1640ms; }
+.mls-stat[data-stat-index="3"] .mls-stat__label { transition-delay: 1760ms; }
+.mls-stat[data-stat-index="4"] .mls-stat__label { transition-delay: 1880ms; }
+.mls-stat[data-stat-index="5"] .mls-stat__label { transition-delay: 2000ms; }
+
+.mls-stat[data-stat-index="0"] .mls-stat__delta { transition-delay: 1600ms; }
+.mls-stat[data-stat-index="1"] .mls-stat__delta { transition-delay: 1720ms; }
+.mls-stat[data-stat-index="2"] .mls-stat__delta { transition-delay: 1840ms; }
+.mls-stat[data-stat-index="3"] .mls-stat__delta { transition-delay: 1960ms; }
+.mls-stat[data-stat-index="4"] .mls-stat__delta { transition-delay: 2080ms; }
+.mls-stat[data-stat-index="5"] .mls-stat__delta { transition-delay: 2200ms; }
+
+/* El hover no debe heredar los delays de entrada */
+.mls-stat:hover .mls-stat__divider,
+.mls-stat:hover .mls-stat__number { transition-delay: 0ms; }
+
+@media (max-width: 992px) {
+  .mls-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .mls-stats-grid::after { display: none; }
+  .mls-stat:nth-child(2n)::after { display: none; }
+}
+
+@media (max-width: 600px) {
+  .mls-stats-grid { grid-template-columns: 1fr; }
+  .mls-stat::after { display: none !important; }
+  .mls-stat { border-bottom: 1px solid rgba(33, 32, 30, 0.06); }
+  .mls-stat:last-child { border-bottom: none; }
+}
+
+/* --- Mapa interactivo 32 estados + panel lateral --- */
+.mls-section--map { background: var(--mls-white); }
+
+.mls-mexico {
+  position: relative;
+  margin-top: var(--mls-space-12);
+}
+
+.mls-mexico__svg-wrap {
+  width: 100%;
+  transform-origin: left center;
+  /* 900ms: la compresión del mapa es lo que más se nota, necesita tiempo para sentirse smooth */
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Al abrir panel: el mapa "hace espacio" encogiéndose a la izquierda (transform = 60fps).
+   Sin delay -> empieza ANTES que el panel (que espera 200ms), dando la coreografía. */
+.mls-mexico.has-panel-open .mls-mexico__svg-wrap {
+  transform: translateX(-4%) scale(0.92);
+}
+
+.mls-mexico__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Estados: por defecto gris claro casi imperceptible */
+.mls-mexico__state {
+  fill: rgba(33, 32, 30, 0.04);
+  stroke: rgba(33, 32, 30, 0.16);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+              fill 240ms ease, stroke 240ms ease;
+}
+
+/* Fade-in escalonado de estados; el delay solo afecta a opacity (no al hover de fill) */
+.mls-mexico.is-revealed .mls-mexico__state {
+  opacity: 1;
+  transition-delay: calc(var(--state-index, 0) * 16ms), 0s, 0s;
+}
+
+/* Estados con operación MLS: borde y relleno rojo */
+.mls-mexico__state--active {
+  fill: rgba(35, 53, 107, 0.08);
+  stroke: rgba(35, 53, 107, 0.5);
+  stroke-width: 0.9;
+  cursor: pointer;
+}
+
+.mls-mexico__state--active:hover {
+  fill: rgba(35, 53, 107, 0.18);
+  stroke: rgba(35, 53, 107, 0.85);
+}
+
+.mls-mexico__state--selected {
+  fill: rgba(35, 53, 107, 0.25) !important;
+  stroke: var(--mls-red-primary) !important;
+  stroke-width: 1.4 !important;
+}
+
+/* Pines (solo estados con operación). transform-box: fill-box para escalar sobre su centro */
+.mls-mexico__pin {
+  fill: var(--mls-red-primary);
+  stroke: #fff;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1), fill 200ms ease;
+}
+
+/* El stagger de entrada de los pines lo aplica montepio-mapa.js (transition-delay inline,
+   que luego limpia para que el hover quede instantáneo). */
+.mls-mexico.is-revealed .mls-mexico__pin { transform: scale(1); }
+.mls-mexico.is-revealed .mls-mexico__pin:hover { transform: scale(1.4); fill: var(--mls-red-secondary); }
+
+.mls-mexico__pin-halo {
+  fill: var(--mls-red-primary);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.mls-mexico.is-revealed .mls-mexico__pin-halo {
+  animation: mlsPinPulse 2.4s ease-out infinite;
+  animation-delay: calc(1500ms + var(--pin-index, 0) * 80ms);
+}
+
+@keyframes mlsPinPulse {
+  0%   { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* Panel lateral deslizante (overlay sobre la derecha del mapa; transform + opacity) */
+.mls-mexico__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(420px, 92%);
+  background: var(--mls-cream);
+  padding: var(--mls-space-10) var(--mls-space-8);
+  border-left: 3px solid var(--mls-red-primary);
+  box-shadow: -12px 0 40px rgba(33, 32, 30, 0.08);
+  max-height: 100%;
+  overflow-y: auto;
+  /* Estado cerrado: scale-fade sutil (crece desde el borde que toca el mapa) */
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: left center;
+  pointer-events: none;
+  /* Cierre: rápido y sin delay (responde al instante al clic en cerrar) */
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 5;
+}
+
+.mls-mexico__panel.is-open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  /* Apertura: delay 200ms (espera a que el mapa empiece a comprimirse) + easing premium */
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) 200ms,
+              transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms;
+}
+
+/* Cascada del contenido del panel al abrir (coreografía premium tipo dashboard).
+   Estado base = transición rápida sin delay (para el cierre); .is-open añade el stagger. */
+.mls-mexico__panel-eyebrow,
+.mls-mexico__panel-title,
+.mls-mexico__panel-stats,
+.mls-mexico__panel-cities {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-mexico__panel.is-open .mls-mexico__panel-eyebrow { opacity: 1; transform: translateY(0);
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) 500ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1) 500ms; }
+.mls-mexico__panel.is-open .mls-mexico__panel-title { opacity: 1; transform: translateY(0);
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) 600ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1) 600ms; }
+.mls-mexico__panel.is-open .mls-mexico__panel-stats { opacity: 1; transform: translateY(0);
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) 800ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1) 800ms; }
+.mls-mexico__panel.is-open .mls-mexico__panel-cities { opacity: 1; transform: translateY(0);
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) 900ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1) 900ms; }
+
+.mls-mexico__panel-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--mls-black);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+  opacity: 0.5;
+  transition: opacity 200ms ease;
+}
+
+.mls-mexico__panel-close:hover { opacity: 1; }
+
+.mls-mexico__panel-eyebrow {
+  font-family: var(--mls-font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--mls-red-primary);
+}
+
+.mls-mexico__panel-title {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  color: var(--mls-black);
+  margin: var(--mls-space-2) 0 var(--mls-space-4);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.mls-mexico__panel-divider {
+  width: 60px;
+  height: 1.5px;
+  background: var(--mls-gold);
+  margin-bottom: var(--mls-space-6);
+  /* Se dibuja con scaleX (consistente con el resto del sitio); cierre rápido sin delay */
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mls-mexico__panel.is-open .mls-mexico__panel-divider {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) 700ms,
+              transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 700ms;
+}
+
+.mls-mexico__panel-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--mls-space-6);
+  margin-bottom: var(--mls-space-8);
+}
+
+.mls-mexico__panel-number {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  color: var(--mls-red-primary);
+  display: block;
+  line-height: 1;
+}
+
+.mls-mexico__panel-label {
+  font-family: var(--mls-font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(33, 32, 30, 0.65);
+  margin-top: var(--mls-space-2);
+  display: block;
+}
+
+.mls-mexico__panel-cities-title {
+  font-family: var(--mls-font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--mls-black);
+  margin: 0 0 var(--mls-space-3);
+}
+
+.mls-mexico__panel-cities-list { list-style: none; padding: 0; margin: 0; }
+
+.mls-mexico__panel-cities-list li {
+  font-family: var(--mls-font-body);
+  font-size: 0.9375rem;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(33, 32, 30, 0.08);
+  color: rgba(33, 32, 30, 0.8);
+}
+
+.mls-mexico__panel-cities-list li:last-child { border-bottom: none; }
+
+/* SWAP: al cambiar de estado con el panel ya abierto, el contenido hace fade-out (hacia
+   abajo, todos a la vez) y luego el JS quita .is-swapping para re-disparar la cascada de
+   entrada. Va DESPUÉS de las reglas .is-open para ganarles por orden de fuente. */
+.mls-mexico__panel.is-swapping .mls-mexico__panel-eyebrow,
+.mls-mexico__panel.is-swapping .mls-mexico__panel-title,
+.mls-mexico__panel.is-swapping .mls-mexico__panel-stats,
+.mls-mexico__panel.is-swapping .mls-mexico__panel-cities {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1),
+              transform 250ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: 0ms !important;
+}
+
+.mls-mexico__panel.is-swapping .mls-mexico__panel-divider {
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1),
+              transform 250ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: 0ms !important;
+}
+
+/* Leyenda inferior */
+.mls-mexico__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  margin-top: var(--mls-space-10);
+  padding-top: var(--mls-space-8);
+  border-top: 1px solid rgba(33, 32, 30, 0.08);
+}
+
+.mls-mexico__stat-item { text-align: center; }
+
+.mls-mexico__stat-number {
+  font-family: var(--mls-font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--mls-red-primary);
+  display: block;
+  line-height: 1;
+}
+
+.mls-mexico__stat-label {
+  font-family: var(--mls-font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(33, 32, 30, 0.65);
+  margin-top: var(--mls-space-2);
+  display: block;
+}
+
+/* Tablet/móvil: el panel se vuelve bottom sheet y el mapa no se encoge */
+@media (max-width: 992px) {
+  .mls-mexico.has-panel-open .mls-mexico__svg-wrap { transform: none; }
+  .mls-mexico__panel {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 72vh;
+    /* Móvil: rise + scale sutil desde abajo en vez del scale lateral */
+    transform: translateY(20px) scale(0.98);
+    transform-origin: bottom center;
+    border-left: none;
+    border-top: 3px solid var(--mls-red-primary);
+    box-shadow: 0 -8px 32px rgba(33, 32, 30, 0.2);
+    z-index: 1000;
+  }
+  .mls-mexico__panel.is-open { transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mls-stats-grid::after,
+  .mls-stat:not(:nth-child(3n))::after,
+  .mls-stat__number-wrap,
+  .mls-stat__label,
+  .mls-stat__delta {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mls-stat__divider { width: 60px !important; transition: none !important; }
+  .mls-mexico__svg-wrap,
+  .mls-mexico__svg,
+  .mls-mexico__state,
+  .mls-mexico__pin,
+  .mls-mexico__pin-halo,
+  .mls-mexico__panel,
+  .mls-mexico__panel-eyebrow,
+  .mls-mexico__panel-title,
+  .mls-mexico__panel-divider,
+  .mls-mexico__panel-stats,
+  .mls-mexico__panel-cities {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .mls-mexico__state { opacity: 1 !important; }
+  .mls-mexico__pin { transform: scale(1) !important; }
+  .mls-mexico__pin-halo { opacity: 0 !important; }
+  /* Panel cerrado: oculto sin animación (evita verlo con opacity forzada a 1) */
+  .mls-mexico__panel:not(.is-open) { display: none !important; }
+}
+
+
+/* =============================================================================
+   FOOTER - LÍNEA DE DENUNCIA (global, aparece en todas las páginas).
+   Bloque vive DENTRO del .carso-footer-main (card dark mármol). NO tiene
+   background propio: deja translucir el dark del card padre. Separación visual
+   por borde-top dorado 2px (acento institucional) y borde-bottom 1px light-alpha.
+   Texto en colores claros sobre el dark del footer. El QR conserva bg blanco
+   (requerido para que el código sea escaneable).
+   ============================================================================= */
+.mls-footer-denuncia {
+  border-top: 2px solid var(--mls-gold);
+  border-bottom: 1px solid rgba(244, 244, 244, 0.08);
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.mls-footer-denuncia__content {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.mls-footer-denuncia__intro { max-width: 520px; }
+
+.mls-footer-denuncia__eyebrow {
+  display: block;
+  font-family: var(--mls-font-body);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--mls-gold);
+  margin-bottom: var(--mls-space-2, 8px);
+}
+
+.mls-footer-denuncia__title {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  color: var(--mls-bone, #F4F1EA);
+  margin: 0 0 var(--mls-space-2, 8px);
+  letter-spacing: -0.015em;
+}
+
+.mls-footer-denuncia__lead {
+  font-family: var(--mls-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(244, 244, 244, 0.65);
+  margin: 0;
+}
+
+.mls-footer-denuncia__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mls-space-3, 12px);
+}
+
+.mls-footer-denuncia__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: var(--mls-red-primary);
+  color: var(--mls-white) !important;
+  border-radius: 999px;
+  font-family: var(--mls-font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  text-decoration: none !important;
+  transition:
+    background-color 320ms ease,
+    transform 320ms ease,
+    box-shadow 320ms ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.mls-footer-denuncia__btn:hover,
+.mls-footer-denuncia__btn:focus-visible {
+  background: var(--mls-red-secondary); /* azul EDUCA (era rojo Montepío #C9213A) */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(35, 53, 107, 0.4);
+  outline: none;
+  color: var(--mls-white) !important;
+}
+.mls-footer-denuncia__btn svg { width: 16px; height: 16px; }
+
+.mls-footer-denuncia__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(244, 244, 244, 0.04);
+  border: 1px solid rgba(201, 169, 97, 0.35);
+  border-radius: 999px;
+  text-decoration: none !important;
+  color: var(--mls-bone, #F4F1EA) !important;
+  transition:
+    border-color 320ms ease,
+    background-color 320ms ease,
+    transform 320ms ease,
+    box-shadow 320ms ease;
+}
+.mls-footer-denuncia__phone:hover,
+.mls-footer-denuncia__phone:focus-visible {
+  border-color: var(--mls-gold);
+  background: rgba(201, 169, 97, 0.10);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.20);
+  color: var(--mls-bone, #F4F1EA) !important;
+  outline: none;
+}
+
+.mls-footer-denuncia__phone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(201, 169, 97, 0.15);
+  color: var(--mls-gold);
+  flex-shrink: 0;
+}
+.mls-footer-denuncia__phone-icon svg { width: 16px; height: 16px; }
+
+.mls-footer-denuncia__phone-text {
+  display: flex;
+  flex-direction: column;
+}
+.mls-footer-denuncia__phone-label {
+  font-family: var(--mls-font-body);
+  font-weight: 600;
+  font-size: 0.625rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(244, 244, 244, 0.5);
+}
+.mls-footer-denuncia__phone-number {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--mls-bone, #F4F1EA);
+  letter-spacing: -0.01em;
+}
+
+.mls-footer-denuncia__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.mls-footer-denuncia__qr img {
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(201, 169, 97, 0.3);
+  border-radius: 6px;
+  background: var(--mls-white);
+  padding: 8px;
+  box-sizing: content-box;
+  display: block;
+}
+.mls-footer-denuncia__qr-label {
+  font-family: var(--mls-font-body);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(244, 244, 244, 0.5);
+}
+
+@media (max-width: 992px) {
+  .mls-footer-denuncia__content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .mls-footer-denuncia__intro { max-width: none; }
+  .mls-footer-denuncia__actions {
+    align-items: center;
+    flex-direction: column;
+  }
+  .mls-footer-denuncia__qr { align-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mls-footer-denuncia__btn,
+  .mls-footer-denuncia__phone { transition: none !important; }
+  .mls-footer-denuncia__btn:hover,
+  .mls-footer-denuncia__phone:hover { transform: none !important; }
+}

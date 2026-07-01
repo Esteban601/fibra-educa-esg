@@ -1,0 +1,168 @@
+/* =============================================================================
+   Fibra Educa ASG — Página 4: Comunidad / Fundación
+   IDENTIDAD: "La historia de transformación". Arco narrativo, NO grid de cifras.
+   Las cifras van integradas en el relato. Reveals por sección (sin pin/scrub).
+   Reusa asg-base.css + motion del kit.
+   ============================================================================= */
+
+/* Contenedor narrativo más angosto que el resto (lectura editorial) */
+.cm-narrow { max-width: 760px; margin-inline: auto; }
+.cm-prose p {
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-lg);
+  line-height: 1.75;
+  color: var(--mls-gray-700);
+  margin: 0 0 var(--mls-space-5);
+}
+.cm-prose p strong { color: var(--mls-black); font-weight: 600; }
+
+/* --- Cifra-ancla integrada en el relato (afirmación, no card) -------------- */
+.cm-anchor {
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0;
+  text-align: center;
+}
+.cm-anchor__num {
+  font-family: var(--mls-font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--mls-red-primary);
+}
+.cm-anchor__num .cm-anchor__unit { color: var(--mls-gold); }
+.cm-anchor__caption {
+  margin: var(--mls-space-4) auto 0;
+  max-width: 540px;
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-lg);
+  line-height: 1.6;
+  color: var(--mls-charcoal);
+}
+
+/* --- Beat narrativo: número monumental + texto al lado (asimétrico) -------- */
+.cm-beat {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.cm-beat:nth-child(even) { direction: rtl; }
+.cm-beat:nth-child(even) > * { direction: ltr; }
+.cm-beat__num {
+  font-family: var(--mls-font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--mls-red-primary);
+}
+.cm-beat__num small { display: block; font-size: 0.28em; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--mls-gold-deep); margin-top: 10px; }
+.cm-beat__highlight { color: var(--mls-gold); }
+.cm-beat__text { font-family: var(--mls-font-body); font-size: var(--mls-text-lg); line-height: 1.7; color: var(--mls-gray-700); }
+.cm-beat__text strong { color: var(--mls-black); }
+@media (max-width: 760px) {
+  .cm-beat, .cm-beat:nth-child(even) { grid-template-columns: 1fr; direction: ltr; gap: 0.75rem; }
+}
+
+/* --- Distribución por área (barras horizontales integradas) ---------------- */
+.cm-dist { margin-top: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 14px; }
+.cm-dist__row { display: grid; grid-template-columns: minmax(140px, 220px) 1fr auto; gap: 16px; align-items: center; }
+.cm-dist__name { font-family: var(--mls-font-body); font-size: 0.9375rem; font-weight: 500; color: var(--mls-black); text-align: right; }
+.cm-dist__track { height: 16px; border-radius: 999px; background: var(--mls-gray-200); position: relative; overflow: hidden; }
+.cm-dist__fill {
+  position: absolute; inset: 0 auto 0 0; width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1D3164, #3A4E8C);
+  transition: width 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cm-dist__row--lead .cm-dist__fill { background: linear-gradient(90deg, #47875A, #59A971); }
+.mls-reveal.is-revealed .cm-dist__fill { width: var(--w, 0%); }
+.cm-dist__val { font-family: var(--mls-font-display); font-weight: 600; font-size: 1.0625rem; color: var(--mls-red-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cm-dist__note { margin: var(--mls-space-5) 0 0; font-family: var(--mls-font-body); font-size: var(--mls-text-sm); color: var(--mls-gray-600); }
+@media (max-width: 620px) {
+  .cm-dist__row { grid-template-columns: 1fr auto; }
+  .cm-dist__track { grid-column: 1 / -1; order: 3; }
+  .cm-dist__name { text-align: left; }
+}
+
+/* --- Banda de alcance: foto de campus integrada al dato (no suelta) -------- */
+.cm-reach {
+  position: relative;
+  border-radius: var(--mls-radius-lg, 16px);
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  align-items: flex-end;
+}
+.cm-reach__img { position: absolute; inset: 0; }
+.cm-reach__img img { width: 100%; height: 100%; object-fit: cover; }
+.cm-reach__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(29,49,100,0.25) 0%, rgba(29,49,100,0.55) 55%, rgba(22,40,79,0.92) 100%);
+}
+.cm-reach__content { position: relative; z-index: 2; padding: clamp(1.5rem, 4vw, 2.5rem); width: 100%; }
+.cm-reach__lead { margin: 0 0 var(--mls-space-5); font-family: var(--mls-font-display); font-weight: 500; font-size: clamp(1.3rem, 2.6vw, 1.9rem); color: #fff; max-width: 560px; line-height: 1.25; }
+.cm-reach__stats { display: flex; flex-wrap: wrap; gap: 18px 40px; }
+.cm-reach__stat-num { font-family: var(--mls-font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.3rem); color: #fff; line-height: 1; }
+.cm-reach__stat-lbl { display: block; margin-top: 5px; font-family: var(--mls-font-body); font-size: 0.8125rem; letter-spacing: 0.5px; color: rgba(255,255,255,0.8); }
+
+/* --- Crecimiento: escalera ascendente 874 → 907 → 963 ---------------------- */
+.cm-stairs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: end;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.cm-step { text-align: center; }
+.cm-step__bar {
+  border-radius: var(--mls-radius-md, 12px) var(--mls-radius-md, 12px) 0 0;
+  background: linear-gradient(180deg, #3A4E8C, #23356B);
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mls-reveal.is-revealed .cm-step__bar { transform: scaleY(1); }
+.cm-step:nth-child(1) .cm-step__bar { height: 130px; }
+.cm-step:nth-child(2) .cm-step__bar { height: 185px; transition-delay: 140ms; }
+.cm-step:nth-child(3) .cm-step__bar { height: 250px; transition-delay: 280ms; background: linear-gradient(180deg, #59A971, #47875A); }
+.cm-step__val { font-family: var(--mls-font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--mls-black); line-height: 1; margin-bottom: 8px; }
+.cm-step:nth-child(3) .cm-step__val { color: var(--mls-gold-deep); }
+.cm-step__yr { margin-top: 12px; font-family: var(--mls-font-body); font-size: 0.875rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--mls-gray-600); }
+.cm-step__tag { display: block; margin-top: 3px; font-family: var(--mls-font-body); font-size: 0.75rem; color: var(--mls-gray-500); }
+
+/* --- Clímax: cita grande (testimonio en texto, sin retrato) ---------------- */
+.cm-quote { max-width: 960px; margin-inline: auto; text-align: center; }
+.cm-quote__mark { font-family: var(--mls-font-display); font-size: 5rem; line-height: 0.5; color: var(--mls-gold); opacity: 0.5; }
+.cm-quote__text {
+  font-family: var(--mls-font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  line-height: 1.35;
+  color: #fff;
+  margin: var(--mls-space-5) 0;
+  text-wrap: balance;
+}
+.cm-quote__by { font-family: var(--mls-font-body); font-size: var(--mls-text-base); color: rgba(255,255,255,0.7); }
+.cm-quote__by strong { color: #7FC793; font-weight: 600; }
+
+/* --- Resolución: líneas estratégicas + CTA --------------------------------- */
+.cm-future { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.cm-future__item { border-top: 2px solid var(--mls-gold); padding-top: var(--mls-space-4); }
+.cm-future__item h4 { margin: 0 0 6px; font-family: var(--mls-font-display); font-weight: 600; font-size: 1.0625rem; color: var(--mls-black); }
+.cm-future__item p { margin: 0; font-family: var(--mls-font-body); font-size: 0.875rem; line-height: 1.5; color: var(--mls-charcoal); }
+@media (max-width: 760px) { .cm-future { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-dist__fill, .cm-step__bar { transition: none !important; }
+  .cm-dist__fill { width: var(--w, 0%) !important; }
+  .cm-step__bar { transform: scaleY(1) !important; }
+}
+
+/* =============================================================================
+   Fondos que transicionan (tonos fríos) — apoyan la narrativa. Solo esta página.
+   Las secciones navy (clímax) conservan su fondo oscuro.
+   ============================================================================= */
+.ms-section--white { background: linear-gradient(180deg, #FFFFFF 0%, #F3F7FC 100%); }
+.ms-section--cream { background: linear-gradient(180deg, #F3F7FC 0%, #E9EFF7 100%); }

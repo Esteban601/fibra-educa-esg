@@ -1,0 +1,23 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{# Placeholder de scaffolding: la página real llega en su brief. Sin datos inventados. #}
+
+{% block content %}
+<section class="mls-section" style="min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: clamp(4rem, 12vh, 8rem) 24px; background: var(--mls-cream);">
+    <div style="max-width: 640px;">
+        <p style="font-family: var(--mls-font-body); font-size: 0.875rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--mls-gold); margin: 0 0 16px;">
+            Fibra Educa · ASG 2025
+        </p>
+        <h1 style="font-family: var(--mls-font-display); font-weight: 500; font-size: clamp(2rem, 5vw, 3.25rem); color: var(--mls-black); margin: 0 0 16px; line-height: 1.1;">
+            {{ page_title }}
+        </h1>
+        <p style="font-family: var(--mls-font-body); font-size: 1.0625rem; line-height: 1.65; color: var(--mls-charcoal); margin: 0;">
+            Esta sección está en construcción. El contenido se publicará en su entrega correspondiente.
+        </p>
+        <a class="mls-cta mls-cta--white" href="{% url 'index' %}" style="margin-top: 28px; box-shadow: 0 4px 16px rgba(35,53,107,0.18);">
+            Volver al inicio
+        </a>
+    </div>
+</section>
+{% endblock %}

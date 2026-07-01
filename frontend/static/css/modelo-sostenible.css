@@ -1,0 +1,271 @@
+/* =============================================================================
+   Fibra Educa ASG — Página 1: Modelo Sostenible (home)
+   Componentes específicos de esta página (metas, bonos, materialidad, ODS).
+   Los primitivos compartidos (.ms-section/.ms-head/.ms-eyebrow/.ms-hero-bg/.ms-stats)
+   viven en asg-base.css. Net-new del kit: barras de progreso de bonos (§4).
+   ============================================================================= */
+
+/* =============================================================================
+   SECCIÓN 3 — ESTRATEGIA / 9 METAS (grid de tarjetas con icono)
+   ============================================================================= */
+.ms-metas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.ms-meta {
+  background: var(--mls-white);
+  border: 1px solid var(--mls-gray-200);
+  border-radius: var(--mls-radius-md, 12px);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mls-space-3);
+  box-shadow: 0 2px 14px rgba(35, 53, 107, 0.05);
+  transition: box-shadow 240ms var(--mls-ease-out, cubic-bezier(0.16,1,0.3,1)),
+              transform 240ms var(--mls-ease-out, cubic-bezier(0.16,1,0.3,1)),
+              border-color 240ms ease;
+}
+.ms-meta:hover {
+  box-shadow: 0 10px 30px rgba(35, 53, 107, 0.10);
+  border-color: rgba(89, 169, 113, 0.5);
+  transform: translateY(-2px);
+}
+.ms-meta__icon {
+  width: 64px; height: 64px;
+  object-fit: contain;
+}
+.ms-meta__title {
+  margin: 0;
+  font-family: var(--mls-font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--mls-red-primary);
+  line-height: 1.2;
+}
+.ms-meta__goal {
+  margin: 0;
+  font-family: var(--mls-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--mls-charcoal);
+}
+.ms-metas__base {
+  margin: var(--mls-space-6) 0 0;
+  font-family: var(--mls-font-body);
+  font-size: var(--mls-text-sm);
+  color: var(--mls-gray-600);
+}
+@media (max-width: 900px) { .ms-metas-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .ms-metas-grid { grid-template-columns: 1fr; } }
+
+/* =============================================================================
+   SECCIÓN 4 — BONOS VINCULADOS A LA SOSTENIBILIDAD (COMPONENTE NUEVO)
+   Barra de progreso: tramo logrado en verde, marcadores en los SPT, badge.
+   El llenado anima al revelar (.mls-reveal.is-revealed). Reduced-motion: salto.
+   ============================================================================= */
+.ms-bonos { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
+.ms-bono {
+  background: var(--mls-white);
+  border: 1px solid var(--mls-gray-200);
+  border-left: 4px solid var(--mls-gold);
+  border-radius: var(--mls-radius-md, 12px);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: 0 4px 20px rgba(35, 53, 107, 0.06);
+}
+.ms-bono__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: var(--mls-space-2);
+}
+.ms-bono__kpi {
+  font-family: var(--mls-font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--mls-gold-deep);
+}
+.ms-bono__base { font-family: var(--mls-font-body); font-size: var(--mls-text-sm); color: var(--mls-gray-600); }
+.ms-bono__title {
+  margin: 0 0 var(--mls-space-5);
+  font-family: var(--mls-font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  color: var(--mls-black);
+  line-height: 1.2;
+}
+.ms-bono__metrics {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: var(--mls-space-5);
+}
+.ms-bono__logro {
+  font-family: var(--mls-font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--mls-red-primary);
+}
+.ms-bono__logro-label { font-family: var(--mls-font-body); font-size: 0.875rem; color: var(--mls-gray-600); }
+.ms-bono__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--mls-radius-pill, 999px);
+  background: rgba(89, 169, 113, 0.14);
+  color: var(--mls-gold-deep);
+  font-family: var(--mls-font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* La barra: track gris + fill verde + marcadores SPT */
+.ms-bar { position: relative; margin-top: 28px; }
+.ms-bar__track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--mls-gray-200);
+  overflow: visible;
+}
+.ms-bar__fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #47875A, #59A971);
+  transition: width 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mls-reveal.is-revealed .ms-bar__fill { width: var(--fill, 0%); }
+
+/* Marcadores SPT: tick vertical + etiqueta superior con año + valor inferior */
+.ms-bar__marker {
+  position: absolute;
+  top: -6px;
+  left: var(--pos, 0%);
+  transform: translateX(-50%);
+  height: 24px;
+  width: 2px;
+  background: var(--mls-red-deep);
+  border-radius: 2px;
+  z-index: 2;
+}
+.ms-bar__marker--goal { background: var(--mls-black); }
+.ms-bar__marker[data-met="1"] { background: var(--mls-gold-deep); }
+.ms-bar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 22px;
+}
+.ms-spt {
+  font-family: var(--mls-font-body);
+  font-size: 0.8125rem;
+  color: var(--mls-charcoal);
+}
+.ms-spt strong { color: var(--mls-black); font-weight: 600; }
+.ms-spt--met { color: var(--mls-gold-deep); }
+.ms-spt--goal { color: var(--mls-red-primary); }
+
+/* =============================================================================
+   SECCIÓN 5 — MATERIALIDAD (formato EDITORIAL: índice numerado, NO cards)
+   Fiel al IAS pp.22: lista numerada con badges ODS. Diferente por FORMA del grid de ODS.
+   Dos columnas leídas de arriba abajo (1-6 | 7-12); una en móvil.
+   ============================================================================= */
+.ms-mat-list {
+  list-style: none; margin: clamp(1.5rem, 3vw, 2rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column; grid-template-rows: repeat(6, auto);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+}
+.ms-mat-item {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: clamp(0.7rem, 1.4vw, 1rem) 0;
+  border-bottom: 1px solid rgba(35, 53, 107, 0.14);
+}
+.ms-mat-item__num {
+  font-family: var(--mls-font-display); font-weight: 700; font-size: 0.95rem;
+  color: var(--mls-gold); line-height: 1.4; flex: none; min-width: 1.7em;
+  font-variant-numeric: tabular-nums;
+}
+.ms-mat-item__name {
+  flex: 1 1 auto; font-family: var(--mls-font-body); font-weight: 500;
+  font-size: clamp(0.98rem, 1.2vw, 1.06rem); color: var(--mls-black); line-height: 1.35;
+}
+.ms-mat-item__ods { display: inline-flex; gap: 5px; flex: none; align-self: center; }
+.ms-ods-badge {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--mls-font-body); font-weight: 700; font-size: 0.66rem;
+  color: #fff; background: var(--mls-red-primary);
+}
+/* Colores oficiales de cada ODS (dato de marca ONU, no inventado) */
+.ms-ods-badge[data-ods="1"]  { background: #E5243B; }
+.ms-ods-badge[data-ods="4"]  { background: #C5192D; }
+.ms-ods-badge[data-ods="5"]  { background: #FF3A21; }
+.ms-ods-badge[data-ods="7"]  { background: #FCC30B; color: #3A2E00; }
+.ms-ods-badge[data-ods="12"] { background: #BF8B2E; }
+.ms-ods-badge[data-ods="16"] { background: #00689D; }
+@media (max-width: 760px) {
+  .ms-mat-list { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+/* =============================================================================
+   SECCIÓN 6 — CONTRIBUCIÓN A LOS ODS (6 ODS con icono + cifra ancla)
+   Iconos a 80px (nativo 100px) para mantener nitidez.
+   ============================================================================= */
+.ms-ods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.ms-ods {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--mls-radius-md, 12px);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  display: flex;
+  gap: var(--mls-space-5);
+  align-items: flex-start;
+}
+.ms-ods__icon { width: 72px; height: 72px; border-radius: 6px; flex: 0 0 auto; display: block; }
+.ms-ods__body { display: flex; flex-direction: column; gap: 4px; }
+.ms-ods__name {
+  margin: 0;
+  font-family: var(--mls-font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: #fff;
+  line-height: 1.25;
+}
+.ms-ods__stat {
+  margin: 0;
+  font-family: var(--mls-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.74);
+}
+.ms-ods__stat strong { color: #7FC793; font-weight: 600; }
+@media (max-width: 900px) { .ms-ods-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .ms-ods-grid { grid-template-columns: 1fr; } }
+
+/* =============================================================================
+   Fondos que transicionan (tonos fríos) — coherente con Medio Ambiente. Solo esta página.
+   La sección ODS (navy) conserva su fondo oscuro.
+   ============================================================================= */
+.ms-section--white { background: linear-gradient(180deg, #FFFFFF 0%, #F3F7FC 100%); }
+.ms-section--cream { background: linear-gradient(180deg, #F3F7FC 0%, #E9EFF7 100%); }
+
+/* =============================================================================
+   Reduced motion: las barras de bonos saltan a su valor final sin animar.
+   ============================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .ms-bar__fill { transition: none !important; width: var(--fill, 0%) !important; }
+}

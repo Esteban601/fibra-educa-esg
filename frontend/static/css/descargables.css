@@ -1,0 +1,104 @@
+/* =============================================================================
+   Fibra Educa ASG — Página 6: Contenido Descargable
+   IDENTIDAD: "La biblioteca". Utilitaria, clara, ordenada. No busca el "wow".
+   Reusa asg-base.css. Regla dura: cero URLs inventadas (pendiente → "Próximamente").
+   ============================================================================= */
+
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.dl-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--mls-white);
+  border: 1px solid var(--mls-gray-200);
+  border-radius: var(--mls-radius-md, 12px);
+  overflow: hidden;
+  transition: box-shadow 240ms var(--mls-ease-out, cubic-bezier(0.16,1,0.3,1)),
+              transform 240ms var(--mls-ease-out, cubic-bezier(0.16,1,0.3,1)),
+              border-color 240ms ease;
+}
+.dl-card:hover { box-shadow: 0 12px 30px rgba(35, 53, 107, 0.12); transform: translateY(-3px); border-color: rgba(89,169,113,0.45); }
+
+/* Portada del documento: imagen de inmueble/paneles + overlay de marca + año grande (Fraunces) */
+.dl-card__cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  overflow: hidden;
+  background: var(--mls-cream);
+}
+.dl-card__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 600ms var(--mls-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.dl-card:hover .dl-card__img { transform: scale(1.06); }
+/* Overlay para legibilidad del año/label (blancos) sobre la foto */
+.dl-card__cover::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(29,49,100,0.28) 0%, rgba(29,49,100,0.55) 55%, rgba(22,40,79,0.90) 100%);
+}
+/* Grupo Financiamiento: matiz verde sutil para diferenciarlo del grupo Informes */
+.dl-card__cover--fin::after {
+  background: linear-gradient(180deg, rgba(35,53,107,0.28) 0%, rgba(47,122,82,0.42) 55%, rgba(22,40,79,0.90) 100%);
+}
+.dl-card__chip {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  font-family: var(--mls-font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--mls-red-primary);
+  background: rgba(255,255,255,0.92); border: 1px solid rgba(255,255,255,0.6);
+  border-radius: var(--mls-radius-pill, 999px); padding: 4px 10px;
+}
+.dl-card__year {
+  position: relative; z-index: 2;
+  font-family: var(--mls-font-display); font-weight: 700;
+  font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 0.9; color: #fff;
+}
+.dl-card__cover-label { position: relative; z-index: 2; margin-top: 6px; font-family: var(--mls-font-body); font-size: 0.8125rem; color: rgba(255,255,255,0.85); }
+
+/* Variante destacada (IAS 2025): chip dorado */
+.dl-card--featured .dl-card__chip { background: var(--mls-gold); border-color: var(--mls-gold); color: #0F2A18; }
+
+.dl-card__body { padding: clamp(1rem, 2vw, 1.35rem); display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; }
+.dl-card__type { font-family: var(--mls-font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--mls-gold-deep); }
+.dl-card__title { margin: 0; font-family: var(--mls-font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; color: var(--mls-black); }
+.dl-card__meta { margin: 2px 0 0; font-family: var(--mls-font-body); font-size: var(--mls-text-sm); color: var(--mls-gray-600); }
+
+.dl-card__action { padding: 0 clamp(1rem, 2vw, 1.35rem) clamp(1rem, 2vw, 1.35rem); margin-top: auto; }
+
+/* Botón de descarga ACTIVO (solo documentos con URL real) */
+.dl-btn {
+  display: inline-flex; align-items: center; gap: 8px; width: 100%; justify-content: center;
+  padding: 11px 18px;
+  background-color: var(--mls-red-primary); color: #fff;
+  font-family: var(--mls-font-body); font-size: 0.875rem; font-weight: 600;
+  border-radius: var(--mls-radius-pill, 999px); text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.dl-btn:hover { background: var(--mls-red-secondary); transform: translateY(-1px); color: #fff; }
+.dl-btn svg { width: 15px; height: 15px; }
+
+/* Estado PENDIENTE: NO es enlace (evita 404 / scroll-to-top). Visiblemente inactivo. */
+.dl-btn--pending {
+  display: inline-flex; align-items: center; gap: 7px; width: 100%; justify-content: center;
+  padding: 11px 18px;
+  background: var(--mls-gray-100); color: var(--mls-gray-500);
+  font-family: var(--mls-font-body); font-size: 0.875rem; font-weight: 600;
+  border: 1px dashed var(--mls-gray-300); border-radius: var(--mls-radius-pill, 999px);
+  cursor: default;
+}
+.dl-btn--pending svg { width: 14px; height: 14px; }
+
+/* Nota de pie por sección */
+.dl-note { margin: var(--mls-space-6) 0 0; font-family: var(--mls-font-body); font-size: var(--mls-text-sm); line-height: 1.55; color: var(--mls-gray-600); }
+.dl-note strong { color: var(--mls-black); }
+
+/* Fondos que transicionan (tonos fríos) — coherente con el resto del sitio. Solo esta página. */
+.ms-section--white { background: linear-gradient(180deg, #FFFFFF 0%, #F3F7FC 100%); }
+.ms-section--cream { background: linear-gradient(180deg, #F3F7FC 0%, #E9EFF7 100%); }
